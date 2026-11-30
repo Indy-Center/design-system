@@ -19,8 +19,11 @@ description: Rich text from the CMS, such as a lesson plan's body, in the roles'
       `as="div"` when it is one part of a larger article.
 - [ ] Start the body at `h2`: the page's `h1` is its title, outside
       `Prose`.
-- [ ] `class` is for layout only. The width stays at the plugin's 65
-      characters, which reads best; `max-w-none` lifts it.
+- [ ] `class` is for layout only, such as a margin or `max-w-none`.
+- [ ] Width: keep the plugin's 65 characters for a body read on its own,
+      such as an article or a document page; add `max-w-none` when the
+      body sits among full-width panels, such as a lesson plan beside its
+      tasks and resources, so it fills the column.
 - [ ] Wrap a part that must keep its own styles (a widget inside the
       body) in `not-prose`.
 
@@ -49,16 +52,22 @@ The plugin is the app's own dependency:
 <Prose>{@html data.lessonPlan.bodyHtml}</Prose>
 ```
 
+A body among panels, filling its column:
+
+```svelte
+<Prose as="div" class="max-w-none">{@html data.lessonPlan.bodyHtml}</Prose>
+```
+
 Only pass `{@html}` HTML the app trusts, such as the CMS's own output.
 
 ## Props
 
-| Prop       | Type                   | Notes                                          |
-| ---------- | ---------------------- | ---------------------------------------------- |
-| `as`       | `"article"` \| `"div"` | The element. Default `"article"`.              |
-| `children` | `Snippet`              | The rich text, usually `{@html …}`.            |
-| `class`    | `string`               | Added after Prose's own classes. Layout only.  |
-| others     | element attributes     | Passed to the element: `id`, `aria-*`, `lang`. |
+| Prop       | Type                   | Notes                                                                               |
+| ---------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| `as`       | `"article"` \| `"div"` | The element. Default `"article"`.                                                   |
+| `children` | `Snippet`              | The rich text, usually `{@html …}`.                                                 |
+| `class`    | `string`               | Added after Prose's own classes. Layout only, such as `max-w-none` (see Checklist). |
+| others     | element attributes     | Passed to the element: `id`, `aria-*`, `lang`.                                      |
 
 ## Looks
 

@@ -39,6 +39,25 @@ describe("Prose", () => {
     });
   });
 
+  // The box is wider than 65 characters, and than the test page.
+  test("keeps to the plugin's width in a wide box", async () => {
+    const screen = await renderIn("light", ProseLesson, {});
+    screen.container.style.width = "1200px";
+    const body = screen.getByRole("article");
+    await expect.element(body).not.toHaveStyle({ maxWidth: "none" });
+    expect(body.element().getBoundingClientRect().width).toBeLessThan(1200);
+  });
+
+  test("with max-w-none, fills a wide box", async () => {
+    const screen = await renderIn("light", ProseLesson, {
+      class: "max-w-none",
+    });
+    screen.container.style.width = "1200px";
+    const body = screen.getByRole("article");
+    await expect.element(body).toHaveStyle({ maxWidth: "none" });
+    expect(body.element().getBoundingClientRect().width).toBe(1200);
+  });
+
   // prose-centerline sets the plugin's colours to roles and has no rule of
   // its own for dark, so the colours are tested in light.
   test("draws every element in the roles", async () => {
