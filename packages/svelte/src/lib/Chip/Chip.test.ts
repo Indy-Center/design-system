@@ -7,22 +7,20 @@ import Chip, { CHIP_VARIANTS } from "./Chip.svelte";
 
 const chipOf = (code: Element) => code.parentElement!;
 
-// The community site's hues, made solid and, for amber, rose and emerald,
-// one step darker, so white passes on every surface.
+// Solid, at a step dark enough that white passes on every surface.
 const solids = [
-  ["initials", "bg-indigo-600"],
-  ["senior", "bg-amber-700"],
-  ["training", "bg-rose-700"],
-  ["team", "bg-slate-600"],
-  ["certification", "bg-emerald-700"],
+  ["indigo", "bg-indigo-600"],
+  ["amber", "bg-amber-700"],
+  ["rose", "bg-rose-700"],
+  ["slate", "bg-slate-600"],
+  ["emerald", "bg-emerald-700"],
 ] as const;
 
-// Credential's kinds that aren't certifications: a tint of the role, so
-// they follow the scheme. The text is `foreground`: `info` and `warning`
-// text fall short of 4.5:1 on their own tint in light.
+// A tint of the role, so they follow the scheme. The text is `foreground`:
+// `info` and `warning` text fall short of 4.5:1 on their own tint in light.
 const tints = [
-  ["endorsement", "info"],
-  ["solo", "warning"],
+  ["info", "info"],
+  ["warning", "warning"],
 ] as const;
 
 // Every variant is pinned to its fill and text below. Chip has no `dark:`
@@ -82,7 +80,7 @@ describe("Chip", () => {
 
   test("shows an icon before its code, hidden from screen readers", async () => {
     const screen = await renderIn("light", Chip, {
-      variant: "training",
+      variant: "rose",
       icon,
       children: text("INS"),
     });

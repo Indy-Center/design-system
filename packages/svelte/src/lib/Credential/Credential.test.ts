@@ -152,6 +152,23 @@ describe("Credential", () => {
     expect(screen.container.querySelector("[role=tooltip]")).toBeNull();
   });
 
+  test("with only a code, the rest null, is a muted chip with no expiry", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    onTestFinished(() => warn.mockRestore());
+    const screen = await renderIn("light", Credential, {
+      code: "X-1",
+      name: null,
+      kind: null,
+      until: null,
+    });
+    const plain = screen.getByText("X-1");
+    await expect
+      .element(plain)
+      .toHaveStyle({ backgroundColor: role("muted", "light") });
+    expect(screen.container.textContent!.trim()).toBe("X-1");
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   // class is for layout, so it goes on the outermost box.
   test("adds a caller's class to the box round the chip, and attributes to the chip", async () => {
     const screen = await renderIn("light", Credential, {
