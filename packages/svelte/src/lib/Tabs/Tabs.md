@@ -8,9 +8,8 @@ description: Links between the pages of one section, the current one marked.
 - [ ] Use `Tabs` to move between the pages of one section, such as an
       admin area's Users, Events and Feedback. Each tab is its own page
       with its own URL.
-- [ ] To switch panels on one page without leaving it, `Tabs` is the wrong
-      component: those are content tabs, which belong to the documents
-      feature.
+- [ ] To switch content on one page without leaving it, use
+      [`ContentTabs`](../ContentTabs/ContentTabs.md).
 - [ ] Give it a `label` naming the section ("Admin"), so screen readers can
       tell this navigation from the header's.
 - [ ] Pass the `href` of the tab for the page being shown as `current`,

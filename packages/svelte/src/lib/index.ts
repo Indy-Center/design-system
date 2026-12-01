@@ -33,6 +33,10 @@ export {
 export { default as ColorSchemeSetting } from "./ColorSchemeSetting/ColorSchemeSetting.svelte";
 export { default as Combobox } from "./Combobox/Combobox.svelte";
 export { default as ConfirmDialog } from "./ConfirmDialog/ConfirmDialog.svelte";
+export {
+  default as ContentTabs,
+  type ContentTab,
+} from "./ContentTabs/ContentTabs.svelte";
 export { default as CopyButton } from "./CopyButton/CopyButton.svelte";
 export {
   default as Credential,
