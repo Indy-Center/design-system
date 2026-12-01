@@ -155,6 +155,7 @@ describe("the packed package", () => {
       "Table",
       "TableOfContents",
       "Tabs",
+      "TeacherNote",
       "Text",
       "Textarea",
       "Th",
