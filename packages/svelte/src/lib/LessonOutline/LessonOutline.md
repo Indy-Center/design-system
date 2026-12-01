@@ -80,8 +80,10 @@ must be relative or use `http:`, `https:`, `mailto:` or `tel:`; any other
 - Ticking a top-level item folds what is under it. Its "Details" button
   opens it again without unticking; unticking opens it too. An item with
   nothing under it has no button. Ticking a deeper item folds nothing.
-- Opened items are kept by id, so an item the app leaves out for a while
-  comes back as it was.
+- The fold follows the tick, however it changed: if the app unticks an
+  item through `ticked`, it opens, and ticking it again folds it again.
+  An item the app leaves out of `items` for a while, still ticked, comes
+  back as it was.
 - `titles` leaves out bodies, resources and teacher notes as well as the
   numbers; the items under a title still show.
 - A body, resource list or note with no text isn't shown.

@@ -56,12 +56,16 @@
 
   // The ticked top-level items the reader has opened again, by id: kept here
   // rather than in each <details>, so an item the app leaves out for a while
-  // comes back as it was. Ticking folds an item; unticking forgets this.
+  // comes back as it was. Ticking folds an item; unticking forgets this,
+  // whoever changed the tick (the checkbox, or the app through `ticked`).
   const opened = new SvelteSet<string>();
+
+  $effect.pre(() => {
+    for (const id of [...opened]) if (!ticked?.[id]) opened.delete(id);
+  });
 
   function tick(id: string, value: boolean) {
     ticked = { ...ticked, [id]: value };
-    if (!value) opened.delete(id);
   }
 
   const has = (text: string | null | undefined) => Boolean(text?.trim());

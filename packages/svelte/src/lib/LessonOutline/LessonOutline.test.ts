@@ -245,6 +245,25 @@ describe("LessonOutline", () => {
       await expect.element(screen.getByRole("group")).not.toBeInTheDocument();
     });
 
+    test("follows a tick the app changes: unticked opens, ticked again folds", async () => {
+      const screen = await renderIn("light", LessonOutline, {
+        items,
+        ticked: { a: true },
+      });
+      await summary().click();
+      await expect.element(screen.getByText("Weigh the flour")).toBeVisible();
+      await screen.rerender({ items, ticked: { a: false } });
+      await expect
+        .element(screen.getByRole("checkbox", { name: "Warm up" }))
+        .not.toBeChecked();
+      await expect.element(screen.getByText("Weigh the flour")).toBeVisible();
+      await expect.element(screen.getByRole("group")).not.toBeInTheDocument();
+      await screen.rerender({ items, ticked: { a: true } });
+      await expect
+        .element(screen.getByText("Weigh the flour"))
+        .not.toBeVisible();
+    });
+
     test("opens by keyboard", async () => {
       const screen = await renderIn("light", LessonOutline, {
         items,
