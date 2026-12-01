@@ -130,9 +130,11 @@ describe("Table", () => {
     // The header row, the first entry, then the entry's two rows.
     expect(rows).toHaveLength(4);
     const [, first, entry, rest] = rows;
-    await expect.element(first).toHaveStyle({ borderTopWidth: "1px" });
-    await expect.element(entry).toHaveStyle({ borderTopWidth: "1px" });
-    await expect.element(rest).toHaveStyle({ borderTopWidth: "0px" });
+    // A width needs its style: WebKit reads a width alone as 0px.
+    const line = { borderTopStyle: "solid", borderTopWidth: "1px" };
+    await expect.element(first).toHaveStyle(line);
+    await expect.element(entry).toHaveStyle(line);
+    expect(getComputedStyle(rest).borderTopWidth).toBe("0px");
     const cell = screen.getByRole("cell", { name: "Relief: Alex Kim" });
     await expect.element(cell).toHaveStyle({ paddingTop: "0px" });
     expect(cell.element().closest("tr")).toBe(rest);
