@@ -1,4 +1,6 @@
 <script lang="ts" module>
+  import type { Snippet } from "svelte";
+
   /** One step: what it is, and where it stands. */
   export type Step = {
     /** What the step is: "Rating exam". */
@@ -24,10 +26,10 @@
      * their own name.
      */
     said?: string | null;
-    /** A line under the label: who, or what happens next. */
-    detail?: string | null;
-    /** When the step happened, as text beside the label. */
-    date?: string | null;
+    /** A line under the label: who, or what happens next. A snippet for more than text. */
+    detail?: string | Snippet | null;
+    /** When the step happened, beside the label: text, or a snippet such as a `Time`. */
+    date?: string | Snippet | null;
     /** A link under the date: where to read more about the step. */
     link?: { href: string; text: string } | null;
   };
@@ -137,7 +139,9 @@
                  they wrap below it. -->
             <span class="flex flex-col items-start text-xs">
               {#if step.date}
-                <span class="text-muted-foreground">{step.date}</span>
+                <span class="text-muted-foreground"
+                  >{@render words(step.date)}</span
+                >
               {/if}
               {#if step.link}
                 <Link
@@ -150,9 +154,15 @@
           {/if}
         </div>
         {#if step.detail}
-          <p class="mt-0.5 text-xs text-muted-foreground">{step.detail}</p>
+          <p class="mt-0.5 text-xs text-muted-foreground">
+            {@render words(step.detail)}
+          </p>
         {/if}
       </div>
     </li>
   {/each}
 </ol>
+
+{#snippet words(
+  said: string | Snippet,
+)}{#if typeof said === "string"}{said}{:else}{@render said()}{/if}{/snippet}

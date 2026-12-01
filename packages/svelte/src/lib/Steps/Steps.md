@@ -22,7 +22,9 @@ description: A list of the stages in a process, or its history, each marked done
       be plain, say it in `detail` too. Left out, a reader says the
       state's own name ("unmet", "skipped", "cancelled", "note").
 - [ ] Keep labels short and name what happens: "Rating exam". Put who or
-      what next in `detail`, and when in `date`, already formatted.
+      what next in `detail`, and when in `date`: text already formatted,
+      or a snippet, so a [`Time`](../Time/Time.md) shows it in the
+      member's zone. Keep a snippet to words and `Time`.
 - [ ] If the page has no heading for it, give it an `aria-label`:
       "Your training request".
 - [ ] Don't change its colours or icons: each state has its own shape,
@@ -66,8 +68,8 @@ A `Step`, also exported as a type:
 | `label`  | `string`                                                                             | Required. What the step is.                                                                               |
 | `state`  | `"done" \| "current" \| "upcoming" \| "unmet" \| "skipped" \| "cancelled" \| "note"` | Required.                                                                                                 |
 | `said`   | `string \| null`                                                                     | What a reader says after the label, shown to no one. Left out: the state's own name; `upcoming`: nothing. |
-| `detail` | `string \| null`                                                                     | A line under the label.                                                                                   |
-| `date`   | `string \| null`                                                                     | Shown beside the label, small; under it where there is no room.                                           |
+| `detail` | `string \| Snippet \| null`                                                          | A line under the label.                                                                                   |
+| `date`   | `string \| Snippet \| null`                                                          | Shown beside the label, small; under it where there is no room.                                           |
 | `link`   | `{ href: string; text: string } \| null`                                             | A link under the date, in link colour. The step itself isn't a link.                                      |
 
 ## Looks

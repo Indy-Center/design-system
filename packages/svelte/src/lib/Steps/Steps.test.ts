@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { onScreen, readOut } from "../../../test/readOut.ts";
 import { role } from "../../../test/roles.ts";
 import { renderIn } from "../../../test/schemes.ts";
+import { text } from "../../../test/snippets.ts";
 import Steps, { type Step } from "./Steps.svelte";
 
 const steps: Step[] = [
@@ -136,6 +137,22 @@ describe("Steps", () => {
     });
     expect(nulls.getByRole("listitem").element().textContent).toMatch(
       /^\s*Training\s*\(current step\)\s*$/,
+    );
+  });
+
+  test("takes a snippet for a step's detail and date", async () => {
+    const screen = await renderIn("light", Steps, {
+      steps: [
+        {
+          label: "Training",
+          state: "current",
+          detail: text("With Jo"),
+          date: text("in 2 days"),
+        },
+      ],
+    });
+    expect(readOut(screen.getByRole("listitem").element())).toBe(
+      "Training (current step) in 2 days With Jo",
     );
   });
 
