@@ -1,0 +1,70 @@
+---
+title: Timer
+description: Time gone against a planned time, as a bar or words, with a badge once it runs over.
+---
+
+## Checklist
+
+- [ ] Use it for time that is running now against a plan: a lesson, a
+      session, a briefing. For progress through work, use `ProgressBar`;
+      to show a clock time, use `Time`.
+- [ ] Give it `started`, when it began, and `planned`, the planned length
+      in minutes. Leave `planned` out when there is no plan: it then shows
+      the time gone alone.
+- [ ] Set `label` to what is being timed when it isn't "Lesson time".
+- [ ] It has no pause: it always counts from `started`. Keep the start
+      time yourself if the work can be paused.
+- [ ] Don't colour or resize it with classes. `class` is for layout only.
+
+## Use
+
+```svelte
+<script>
+  import { Timer } from "@indy-center/centerline-svelte";
+
+  const started = new Date(Date.now() - 42 * 60_000);
+</script>
+
+<Timer {started} planned={90} />
+<Timer {started} />
+```
+
+## Props
+
+| Prop      | Type                       | Notes                                                                   |
+| --------- | -------------------------- | ----------------------------------------------------------------------- |
+| `started` | `Date \| string \| number` | Required. When it began: a `Date`, an ISO string or milliseconds.       |
+| `planned` | `number`                   | The planned length in minutes. Without it, only the time gone is shown. |
+| `label`   | `string`                   | What is timed, read out with the time. "Lesson time" by default.        |
+| `class`   | `string`                   | Added after Timer's own classes. Layout only.                           |
+| others    | `<div>` attributes         | Passed to the outer `<div>`.                                            |
+
+## What it shows
+
+- Time as hours and minutes, "0:42". With a planned time, "0:42 of 1:30".
+- Before the planned time: on a wide screen, a `ProgressBar` filling toward
+  it; on a phone, the words alone.
+- At the planned time the bar is full and a badge says "At planned time".
+  Past it, the badge says how far over: "Over by 0:12". The badge shows in
+  both widths, and the bar stays full.
+- With no planned time: the time gone, with no bar and no badge.
+- It counts whole minutes since `started`, never ahead of them, and
+  redraws as each clock minute turns, so what it shows can be up to a
+  minute behind. It started in the past? It counts from then.
+- On the server it draws the time at that moment, and the browser takes
+  over once the page loads.
+
+## Looks
+
+- The words in `foreground-soft`, in the mono font. The bar is a
+  `ProgressBar`, in `info`.
+- The badge is `Badge`'s yellow, small. It is the amber of the timer: the
+  badge's words, not its colour alone, say it is at or past the plan.
+
+## Accessibility
+
+- The bar is a native `<progress>` named by the label, saying its value as
+  "0:42 of 1:30". On a phone, the words carry the label for readers.
+- It isn't read out each minute. A screen reader is told once, "Planned
+  time reached", by a polite status region that stays empty until then and
+  never changes again.

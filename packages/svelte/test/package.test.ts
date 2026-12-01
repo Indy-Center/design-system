@@ -162,6 +162,7 @@ describe("the packed package", () => {
       "Time",
       "TimeZoneLine",
       "TimeZoneSetting",
+      "Timer",
       "Toaster",
       "Tooltip",
       "UserMenu",
