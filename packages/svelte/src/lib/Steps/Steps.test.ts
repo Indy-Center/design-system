@@ -246,6 +246,10 @@ describe("Steps", () => {
     });
     const link = screen.getByRole("link", { name: "View the result" });
     await expect.element(link).toHaveAttribute("href", "/exams/12");
+    // A control, not a link in a sentence: a 44px target.
+    const box = link.element().getBoundingClientRect();
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
     const date = screen.getByText("2 November 2026").element();
     expect(link.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(
       date.getBoundingClientRect().bottom,

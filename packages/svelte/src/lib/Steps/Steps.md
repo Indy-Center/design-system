@@ -83,7 +83,7 @@ A `Step`, also exported as a type:
 - Labels are `text-sm`: done, current, unmet, skipped and note in
   `foreground`, medium weight; upcoming and void in `muted-foreground`.
   Detail and date are `text-xs` `muted-foreground`; a link under the date
-  is `text-xs` in the `Link` look.
+  is `text-xs` in the `Link` look, with a 44px target.
 
 ## Accessibility
 
