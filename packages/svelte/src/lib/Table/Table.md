@@ -17,6 +17,10 @@ description: A data table with a caption, header cells that say what they head, 
       name). Use `"colgroup"` over a header that spans a group of columns.
       Don't write `<th>` by hand. An empty corner cell is a `<td></td>`.
 - [ ] Write `<thead>` and `<tbody>` yourself, with plain `<tr>` and `<td>`.
+- [ ] For an entry that needs a second line (a note under a row), write it
+      as a second `<tr data-continues>` straight after the first, with
+      one `<td colspan="…">` across. No line is drawn between the two, and
+      each is still a row to a screen reader. Don't use `rowspan` for it.
 - [ ] For a row that goes somewhere, put a `Link` in the cell that names it
       (usually the first). Never put `onclick` on a `<tr>`: a keyboard
       can't reach it and a screen reader doesn't announce it.
@@ -88,7 +92,9 @@ or `"rowgroup"`.
 - The head is on `muted`; header cells are semibold `foreground`.
 - Cells are small `foreground-soft` text; a row header in the body is
   medium weight `foreground`.
-- A `border` line runs between rows.
+- A `border` line runs between rows, except above a `data-continues`
+  row, whose cells also lose their top padding so they sit under the
+  entry's first row.
 - The region gets the `ring` outline when focused (only while it scrolls).
 
 ## Accessibility
@@ -101,6 +107,9 @@ or `"rowgroup"`.
 - The caption is the table's accessible name, and the region's.
 - `Th` sets `scope`, so a screen reader announces each cell with its
   column and row headers.
+- A `data-continues` row is an ordinary `<tr>`: readers count it as a
+  row and say its cell with the table's column headers (a cell spanning
+  all the columns has no single one).
 - Links in cells are ordinary links: Tab reaches each one.
 - The region has `contain: inline-size`, so a wide table never widens a
   page's grid or flex column on a phone (WCAG 1.4.10, reflow).
