@@ -26,5 +26,11 @@
         <Timer label="Briefing" {started} {planned} />
       </div>
     {/each}
+    <div class="max-w-60">
+      <p class="mb-1 text-sm text-muted-foreground">
+        Past the planned time, in a narrow column
+      </p>
+      <Timer label="Briefing" started={ago(102)} planned={90} />
+    </div>
   </div>
 </Schemes>

@@ -62,3 +62,12 @@
     <Steps steps={history} aria-label="A flying club membership" />
   </div>
 </Schemes>
+
+<p class="mt-8 mb-3 text-sm font-semibold text-foreground">
+  In a narrow column, where a date with no room goes under its label
+</p>
+<Schemes>
+  <div class="max-w-64">
+    <Steps steps={history} aria-label="A flying club membership, narrow" />
+  </div>
+</Schemes>

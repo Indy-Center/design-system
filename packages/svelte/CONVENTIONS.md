@@ -22,9 +22,10 @@ src/routes/name/+page.svelte its playground page (lower-case folder)
   its own (`aviation`) gets one under `/helpers/`, with no demo. Wrap the
   specimen in `<Schemes>` from
   `src/playground/Schemes.svelte`, which shows it in light, in dark and in
-  a dark header on a light page. A full-width band (`Footer`, `PageHero`)
-  is squashed by its narrow columns, so its page shows it full width on a
-  light page and on a dark one instead. A header part (`AppsMenu`, `AppNav`), dark in both schemes and
+  a dark header on a light page, stacked. Where a component changes in a
+  narrow place, show that too, in a narrow box. A full-width band
+  (`Footer`, `PageHero`) has no place in a padded box, so its page shows it
+  full width on a light page and on a dark one instead. A header part (`AppsMenu`, `AppNav`), dark in both schemes and
   with no background of its own, skips `<Schemes>` too: its page shows it
   in a dark header band on a light page and on a dark one.
 - `index.ts` is the one shared file: one line each, alphabetical. When
