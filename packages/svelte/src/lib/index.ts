@@ -20,6 +20,10 @@ export {
 } from "./Callout/Callout.svelte";
 export { default as Card } from "./Card/Card.svelte";
 export { default as Checkbox } from "./Checkbox/Checkbox.svelte";
+export {
+  default as Checklist,
+  type ChecklistItem,
+} from "./Checklist/Checklist.svelte";
 export { default as ChoiceCard } from "./ChoiceCard/ChoiceCard.svelte";
 export {
   default as Chip,
