@@ -128,6 +128,42 @@ describe("Timer's announcement", () => {
     expect(status.element().textContent).not.toContain("Over by");
   });
 
+  test("says it at exactly the planned time, and not a half minute before", async () => {
+    const at = await renderIn("light", Timer, {
+      started: ago(90),
+      planned: 90,
+    });
+    await expect
+      .element(at.getByRole("status"))
+      .toHaveTextContent("Planned time reached");
+    at.unmount();
+    // Half a minute short: 89 whole minutes so far, though the clock's
+    // minute has turned 90 times.
+    const short = await renderIn("light", Timer, {
+      started: new Date(ago(90).getTime() + 30_000),
+      planned: 90,
+    });
+    const status = short.getByRole("status");
+    await expect.element(status).toBeInTheDocument();
+    expect(status.element().textContent).toBe("");
+    expect(short.container.textContent).not.toContain("At planned time");
+  });
+
+  test("says the same words at the planned time as at any later one, so a later minute adds nothing", async () => {
+    const at = await renderIn("light", Timer, {
+      started: ago(90),
+      planned: 90,
+    });
+    const later = await renderIn("light", Timer, {
+      started: ago(95),
+      planned: 90,
+    });
+    const words = (screen: typeof at) =>
+      screen.container.querySelector("[role=status]")!.textContent;
+    expect(words(at)).toBe("Planned time reached");
+    expect(words(later)).toBe(words(at));
+  });
+
   test("says nothing with no planned time", async () => {
     const screen = await renderIn("light", Timer, { started: ago(500) });
     const status = screen.getByRole("status");

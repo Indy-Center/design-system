@@ -48,8 +48,9 @@ description: Time gone against a planned time, as a bar or words, with a badge o
   Past it, the badge says how far over: "Over by 0:12". The badge shows in
   both widths, and the bar stays full.
 - With no planned time: the time gone, with no bar and no badge.
-- It counts whole minutes and moves on as each minute turns. It started
-  in the past? It counts from then.
+- It counts whole minutes since `started`, never ahead of them, and
+  redraws as each clock minute turns, so what it shows can be up to a
+  minute behind. It started in the past? It counts from then.
 - On the server it draws the time at that moment, and the browser takes
   over once the page loads.
 

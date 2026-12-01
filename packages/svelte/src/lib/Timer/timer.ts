@@ -21,18 +21,15 @@ export type TimerState = {
 
 /**
  * What the timer shows at `now`, for a start (both in milliseconds) and an
- * optional planned length in minutes. Counts whole clock minutes, so it
- * changes exactly when the minute turns.
+ * optional planned length in minutes. Counts whole minutes since the start,
+ * so the planned time never shows before it has come.
  */
 export function timerState(
   started: number,
   now: number,
   planned?: number,
 ): TimerState {
-  const gone = Math.max(
-    0,
-    Math.floor(now / MINUTE) - Math.floor(started / MINUTE),
-  );
+  const gone = Math.max(0, Math.floor((now - started) / MINUTE));
   const elapsed = formatDuration(gone, "clock");
   if (planned === undefined) {
     return { phase: "none", elapsed, value: gone, text: elapsed };

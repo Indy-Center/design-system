@@ -23,12 +23,22 @@ describe("timerState", () => {
     expect(state.phase).toBe(phase);
   });
 
-  test("counts whole clock minutes: 59 s in is still 0:00, the minute turning makes 0:01", () => {
-    const early = timerState(START + 30_000, START + 89_000, 90);
-    // Started 30 s past one minute, 89 s past the same minute's start: the
-    // clock minute has turned once.
-    expect(early.elapsed).toBe("0:01");
-    expect(timerState(START + 30_000, START + 59_000, 90).elapsed).toBe("0:00");
+  test("counts whole minutes since the start: 59 s is 0:00, 60 s is 0:01", () => {
+    expect(timerState(START, START + 59_000, 90).elapsed).toBe("0:00");
+    expect(timerState(START, START + 60_000, 90).elapsed).toBe("0:01");
+    // Started mid-minute, the count still waits a full minute.
+    const mid = START + 59_900;
+    expect(timerState(mid, mid + 100, 90).elapsed).toBe("0:00");
+    expect(timerState(mid, mid + 59_999, 90).elapsed).toBe("0:00");
+    expect(timerState(mid, mid + 60_000, 90).elapsed).toBe("0:01");
+  });
+
+  test("a start mid-minute doesn't reach the planned time early", () => {
+    const mid = START + 30_000;
+    const justShort = timerState(mid, mid + 90 * MINUTE - 1, 90);
+    expect(justShort.phase).toBe("before");
+    expect(justShort.badge).toBeUndefined();
+    expect(timerState(mid, mid + 90 * MINUTE, 90).phase).toBe("at");
   });
 
   test("fills the bar up to planned and no further", () => {
