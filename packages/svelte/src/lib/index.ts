@@ -104,6 +104,7 @@ export { default as Th, type ThScope } from "./Table/Th.svelte";
 export { default as Time } from "./Time/Time.svelte";
 export { default as TimeZoneLine } from "./TimeZoneLine/TimeZoneLine.svelte";
 export { default as TimeZoneSetting } from "./TimeZoneSetting/TimeZoneSetting.svelte";
+export { default as Timer } from "./Timer/Timer.svelte";
 export { default as Toaster } from "./Toast/Toaster.svelte";
 export {
   default as Tooltip,
