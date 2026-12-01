@@ -30,10 +30,7 @@ export {
   CHIP_VARIANTS,
   type ChipVariant,
 } from "./Chip/Chip.svelte";
-export {
-  default as Citation,
-  type CitationSource,
-} from "./Citation/Citation.svelte";
+export { default as Citation } from "./Citation/Citation.svelte";
 export { default as ColorSchemeSetting } from "./ColorSchemeSetting/ColorSchemeSetting.svelte";
 export { default as Combobox } from "./Combobox/Combobox.svelte";
 export { default as ConfirmDialog } from "./ConfirmDialog/ConfirmDialog.svelte";
@@ -100,7 +97,10 @@ export { default as StatCard } from "./StatCard/StatCard.svelte";
 export { default as Steps, type Step } from "./Steps/Steps.svelte";
 export { default as Switch } from "./Switch/Switch.svelte";
 export { default as Table } from "./Table/Table.svelte";
-export { default as TableOfContents } from "./TableOfContents/TableOfContents.svelte";
+export {
+  default as TableOfContents,
+  type ContentsHeading,
+} from "./TableOfContents/TableOfContents.svelte";
 export { default as Tabs, type Tab } from "./Tabs/Tabs.svelte";
 export { default as Text } from "./Text/Text.svelte";
 export { default as Textarea } from "./Textarea/Textarea.svelte";

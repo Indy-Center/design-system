@@ -52,8 +52,14 @@
   <Callout {...fields} class="my-5">{@render content()}</Callout>
 {/snippet}
 
-{#snippet citation(fields: BlockProps<CitationBlock>)}
-  <Citation {...fields} />
+<!-- Read at the source's page, or else its file. -->
+{#snippet citation({ source, at }: BlockProps<CitationBlock>)}
+  <Citation
+    name={source.name}
+    edition={source.edition}
+    {at}
+    href={source.url || source.file?.url}
+  />
 {/snippet}
 
 <!-- The content's own margins stay between its parts, not at its edges. -->

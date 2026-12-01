@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderIn } from "../../../test/schemes.ts";
 import body from "../../playground/lesson-plan-body.json" with { type: "json" };
+import { documentHeadings } from "../RichText/headings.ts";
 import RichText from "../RichText/RichText.svelte";
 import RichTextWithBlocks from "../RichText/RichText.test.svelte";
 import type { RichTextState, SerializedNode } from "../RichText/nodes.ts";
@@ -37,8 +38,7 @@ const outline = doc(
 /** The ids of the headings RichText drew, with the hrefs of the list's links. */
 async function drawBoth(props: { headingId?: (words: string) => string } = {}) {
   const contents = await renderIn("light", TableOfContents, {
-    content: outline,
-    ...props,
+    headings: documentHeadings(outline, props.headingId),
   });
   const text = await renderIn("light", RichTextWithBlocks, {
     content: outline,
@@ -60,7 +60,7 @@ async function drawBoth(props: { headingId?: (words: string) => string } = {}) {
 describe("TableOfContents", () => {
   test("is a navigation named Contents, holding an ordered list of the h2s and h3s", async () => {
     const screen = await renderIn("light", TableOfContents, {
-      content: outline,
+      headings: documentHeadings(outline),
     });
     const nav = screen.getByRole("navigation", { name: "Contents" });
     await expect.element(nav).toBeInTheDocument();
@@ -77,7 +77,7 @@ describe("TableOfContents", () => {
 
   test("nests an h3 under its h2, one level, and leaves out deeper ones", async () => {
     const screen = await renderIn("light", TableOfContents, {
-      content: outline,
+      headings: documentHeadings(outline),
     });
     const nav = screen.getByRole("navigation", { name: "Contents" }).element();
     const top = nav.querySelectorAll(":scope > ol > li");
@@ -109,7 +109,7 @@ describe("TableOfContents", () => {
 
   test("a label renames the landmark", async () => {
     const screen = await renderIn("light", TableOfContents, {
-      content: outline,
+      headings: documentHeadings(outline),
       label: "On this page",
     });
     await expect
@@ -117,9 +117,18 @@ describe("TableOfContents", () => {
       .toBeInTheDocument();
   });
 
+  test("lists a page's own headings", async () => {
+    const screen = await renderIn("light", TableOfContents, {
+      headings: [{ level: 2, text: "On the day", id: "day" }],
+    });
+    await expect
+      .element(screen.getByRole("link", { name: "On the day" }))
+      .toHaveAttribute("href", "#day");
+  });
+
   test("draws nothing for a document with no h2 or h3", async () => {
     const screen = await renderIn("light", TableOfContents, {
-      content: doc(heading("h4", "Notes")),
+      headings: documentHeadings(doc(heading("h4", "Notes"))),
     });
     await expect
       .element(screen.getByRole("navigation"))
@@ -128,7 +137,7 @@ describe("TableOfContents", () => {
 
   test("lists the fixture's headings", async () => {
     const screen = await renderIn("light", TableOfContents, {
-      content: fixture,
+      headings: documentHeadings(fixture),
     });
     const nav = screen.getByRole("navigation", { name: "Contents" });
     await expect

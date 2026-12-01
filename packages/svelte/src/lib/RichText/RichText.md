@@ -87,7 +87,7 @@ Each of Lexical's own nodes as the element that fits it (decision 0010):
 | checklist              | a `<ul>` of `<label><input type="checkbox"> …</label>`. Readers can tick them; nothing is saved, and every box starts unticked, whatever the author left                                                                                                                             |
 | quote, horizontal rule | `<blockquote>`, `<hr>`                                                                                                                                                                                                                                                               |
 | table                  | `<table>`, its header rows in `<thead>`. Header cells are `<th scope="col">` (a header row's) or `<th scope="row">` (a header column's); merged cells keep `colspan` and `rowspan`. Lexical's widths and colours are dropped, and a cell's lone paragraph is drawn without its `<p>` |
-| image upload           | one `<img>`: `src` the original, `srcset` its `thumbnail`, `large` and `banner` sizes and the original (each Payload made), `sizes` the reading column, the original's `width` and `height`, and its `alt`                                                                           |
+| image upload           | one `<img>`: `src` the original, `srcset` the original and every resized copy that isn't cropped, `sizes` the reading column, the original's `width` and `height`, and its `alt`                                                                                                     |
 | other upload           | a link to the file, named by its file name                                                                                                                                                                                                                                           |
 | link                   | `<a href>`; a "new tab" one adds `target="_blank" rel="noopener noreferrer"`. A URL the document gives must be one it trusts (below), or its text is drawn plain. An internal link's address is `linkHref`'s; with none, its text is drawn plain                                     |
 | block, inline block    | the snippet for its slug (below)                                                                                                                                                                                                                                                     |
@@ -123,8 +123,8 @@ data-heading-anchor>` showing `#`, named "Link to section: <heading>".
   the wrapper the heading's size and margins: it looks and spaces as a
   plain heading in `Prose` does. The id stays on the heading. The link
   shows on hover of the heading's line and on keyboard focus, and not in
-  print. [TableOfContents](../TableOfContents/TableOfContents.md) lists
-  the same headings with the same ids.
+  print. [TableOfContents](../TableOfContents/TableOfContents.md), given
+  `documentHeadings`, links to the same ids.
 
 ## Blocks
 

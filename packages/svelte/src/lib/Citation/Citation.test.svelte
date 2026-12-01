@@ -1,7 +1,8 @@
 <script lang="ts">
-  import Citation, { type CitationSource } from "./Citation.svelte";
+  import type { ComponentProps } from "svelte";
+  import Citation from "./Citation.svelte";
 
-  let { source, at }: { source: CitationSource; at?: string } = $props();
+  let props: ComponentProps<typeof Citation> = $props();
 </script>
 
-<p>Hold departures behind a heavy, per <Citation {source} {at} />.</p>
+<p>Hold departures behind a heavy, per <Citation {...props} />.</p>

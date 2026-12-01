@@ -485,7 +485,7 @@ describe("RichText", () => {
       .element(img)
       .toHaveAttribute(
         "srcset",
-        "/api/media/file/runway-400x300.png 400w, /api/media/file/runway.png 800w",
+        "/api/media/file/runway-256x192.png 256w, /api/media/file/runway-400x300.png 400w, /api/media/file/runway.png 800w",
       );
     await expect
       .element(img)
@@ -692,6 +692,33 @@ describe("RichText", () => {
           "href",
           "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/",
         );
+    });
+
+    test.each([
+      ["its page, over its file", "/sop", "/sop"],
+      ["its file, with no page", null, "/files/sop.pdf"],
+    ])("a citation links to its source's %s", async (_, url, href) => {
+      const citation = {
+        type: "inlineBlock",
+        fields: {
+          blockType: "citation",
+          source: {
+            id: "1",
+            name: "Indy Center SOP",
+            edition: null,
+            url,
+            file: { url: "/files/sop.pdf" },
+          },
+          at: "Chapter 4",
+        },
+      } as unknown as SerializedNode;
+      const screen = await renderIn("light", RichText, {
+        content: doc({ type: "paragraph", children: [citation] }),
+      });
+      await expect.element(screen.getByText("Indy Center SOP")).toBeVisible();
+      await expect
+        .element(screen.getByRole("link", { name: "Chapter 4" }))
+        .toHaveAttribute("href", href);
     });
 
     test("a callout with no label reads its level's own", async () => {
