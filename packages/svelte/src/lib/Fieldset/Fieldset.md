@@ -60,7 +60,8 @@ description: A group of radios or checkboxes with a legend, hint and error, wire
 
 - Legend: small, medium weight, `foreground-soft`, like `Field`'s label;
   "(required)" in `muted-foreground`.
-- The options stack under it, each a 44px row. With `inline` they sit
+- The options stack under it, each a 44px row; `ChoiceCard`s stacked in
+  it are 12px apart. With `inline` they sit
   side by side, 24px apart, still 44px tall, and wrap to the next line
   when there is no room.
 - Hint: small, `muted-foreground`. Error: small, `destructive`, with an

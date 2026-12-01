@@ -162,9 +162,9 @@ describe("ChoiceCard", () => {
     expect(approach.top - tower.bottom).toBe(12);
   });
 
-  // 0.3.1's own `not-last:mb-3` beat the caller's `not-last:mb-0`, so a grid's
-  // gap came out 8px plus 12px.
-  test("lets a caller's not-last:mb-0 take the stacked gap away, so a grid's gap is its own", async () => {
+  // 0.3.1's cards had a margin of their own, so a grid's gap came out 8px
+  // plus 12px.
+  test("in a grid, the grid's gap is the only space", async () => {
     const screen = await renderIn("light", Cards, {
       type: "radio",
       grid: true,

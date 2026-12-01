@@ -66,31 +66,13 @@
 
     <Fieldset legend="Hangar (in a grid)">
       <div class="grid gap-2 sm:grid-cols-2">
-        <ChoiceCard
-          type="radio"
-          label="North"
-          name="hangar"
-          value="n"
-          class="not-last:mb-0"
-        >
+        <ChoiceCard type="radio" label="North" name="hangar" value="n">
           Nearest the fuel pump.
         </ChoiceCard>
-        <ChoiceCard
-          type="radio"
-          label="South"
-          name="hangar"
-          value="s"
-          class="not-last:mb-0"
-        >
+        <ChoiceCard type="radio" label="South" name="hangar" value="s">
           Nearest the runway.
         </ChoiceCard>
-        <ChoiceCard
-          type="radio"
-          label="East"
-          name="hangar"
-          value="e"
-          class="not-last:mb-0"
-        />
+        <ChoiceCard type="radio" label="East" name="hangar" value="e" />
       </div>
     </Fieldset>
   </form>

@@ -7,7 +7,7 @@
   type Props = {
     /** Which group to show. */
     type: "radio" | "checkbox";
-    /** Lays the radio cards in a grid with a gap of 8px, the cards passing `not-last:mb-0`. */
+    /** Lays the radio cards in a grid with a gap of 8px. */
     grid?: boolean;
     /** The chosen certification, bindable. */
     group?: string;
@@ -31,7 +31,6 @@
         label="Tower"
         name="cert"
         value="twr"
-        class="not-last:mb-0"
         bind:group
       />
       <ChoiceCard
@@ -39,7 +38,6 @@
         label="Approach"
         name="cert"
         value="app"
-        class="not-last:mb-0"
         bind:group
       />
       <ChoiceCard
@@ -47,7 +45,6 @@
         label="Center"
         name="cert"
         value="ctr"
-        class="not-last:mb-0"
         bind:group
       />
     </div>

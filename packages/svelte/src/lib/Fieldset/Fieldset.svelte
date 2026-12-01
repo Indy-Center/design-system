@@ -57,7 +57,12 @@
       <RequiredMark announced />
     {/if}
   </legend>
-  <div class={inline ? "flex flex-wrap gap-x-6" : "flex flex-col"}>
+  <!-- Rows of 44px touch; cards (ChoiceCard) stacked here keep apart. -->
+  <div
+    class={inline
+      ? "flex flex-wrap gap-x-6"
+      : "flex flex-col [&>[data-choice-card]:not(:last-child)]:mb-3"}
+  >
     {@render children()}
   </div>
   <Description {id} {hint} {error} />
