@@ -98,6 +98,13 @@ export { default as Switch } from "./Switch/Switch.svelte";
 export { default as Table } from "./Table/Table.svelte";
 export { default as TableOfContents } from "./TableOfContents/TableOfContents.svelte";
 export { default as Tabs, type Tab } from "./Tabs/Tabs.svelte";
+export {
+  default as TaskRows,
+  type TaskArea,
+  type TaskCitation,
+  type TaskHeading,
+  type TaskRow,
+} from "./TaskRows/TaskRows.svelte";
 export { default as TeacherNote } from "./TeacherNote/TeacherNote.svelte";
 export { default as Text } from "./Text/Text.svelte";
 export { default as Textarea } from "./Textarea/Textarea.svelte";
