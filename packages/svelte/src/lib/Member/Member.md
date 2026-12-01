@@ -13,9 +13,9 @@ description: A member's name, then their CID muted in mono: "Jordan Sample · CI
       looks it up.
 - [ ] For a member with name privacy, pass their first name alone. Nothing
       takes the last name's place: not the CID.
-- [ ] Decide for each place whether the CID shows: `showCid={false}` where
-      it adds nothing, such as who's online or a position's people. It
-      shows by default.
+- [ ] Decide for each place whether the CID shows: leave `cid` out where it
+      adds nothing, such as who's online or a position's people, or pass
+      `showCid={false}`. A given CID shows by default.
 - [ ] Pass `href` to link the name, such as to the member's profile. The
       CID isn't part of the link.
 - [ ] Don't colour it or set its font: the name takes the text around it.
@@ -32,7 +32,7 @@ description: A member's name, then their CID muted in mono: "Jordan Sample · CI
 <Member name="Jordan Sample" cid={1000001} href="/roster/1000001" />
 
 <!-- Jordan Sample -->
-<Member name="Jordan Sample" cid={1000001} showCid={false} />
+<Member name="Jordan Sample" />
 ```
 
 ## Props
@@ -40,7 +40,7 @@ description: A member's name, then their CID muted in mono: "Jordan Sample · CI
 | Prop      | Type               | Notes                                                                         |
 | --------- | ------------------ | ----------------------------------------------------------------------------- |
 | `name`    | `string`           | Required. The name as shown; for a name-private member, the first name alone. |
-| `cid`     | `number \| string` | Required. The member's VATSIM CID.                                            |
+| `cid`     | `number \| string` | The member's VATSIM CID. Left out, only the name shows.                       |
 | `showCid` | `boolean`          | `true` by default. `false` leaves the CID out.                                |
 | `href`    | `string`           | Links the name, as `Link`.                                                    |
 | `class`   | `string`           | Layout only, on its root.                                                     |

@@ -53,6 +53,11 @@ describe("Member", () => {
     expect(shown(screen.container)).toBe("Jordan");
   });
 
+  test("shows the name alone when given no CID", async () => {
+    const screen = await renderIn("light", Member, { name: "Jordan" });
+    expect(shown(screen.container)).toBe("Jordan");
+  });
+
   // Link's own look is Link.test.ts's: this checks the name is a Link.
   test("with an href, links the name, and only the name, as a Link", async () => {
     const screen = await renderIn("light", Member, {
