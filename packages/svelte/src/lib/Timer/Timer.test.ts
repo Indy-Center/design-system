@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { tick } from "svelte";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { NOW, pinClockInIndianapolis } from "../../../test/clock.ts";
 import { role } from "../../../test/roles.ts";
@@ -169,6 +170,60 @@ describe("Timer's announcement", () => {
     const status = screen.getByRole("status");
     await expect.element(status).toBeInTheDocument();
     expect(status.element().textContent).toBe("");
+  });
+});
+
+describe("Timer as the minutes pass", () => {
+  test("tells a screen reader once, when the planned time passes, and not at the later minutes", async () => {
+    await page.viewport(1280, 800);
+    // Time's clock: only Date and the timers are faked, and move when told.
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    vi.setSystemTime(NOW);
+    const minute = async () => {
+      vi.advanceTimersByTime(60_000);
+      await tick();
+    };
+    // 88.5 minutes gone, of 90.
+    const screen = await renderIn("light", Timer, {
+      started: new Date(NOW.getTime() - 88.5 * 60_000),
+      planned: 90,
+    });
+    await tick();
+    const status = screen.container.querySelector("[role=status]")!;
+    const bar = screen.container.querySelector("progress")!;
+    expect(status.textContent).toBe("");
+    expect(bar.getAttribute("aria-valuetext")).toBe("1:28 of 1:30");
+
+    await minute(); // 89.5: still short
+    expect(status.textContent).toBe("");
+    expect(bar.getAttribute("aria-valuetext")).toBe("1:29 of 1:30");
+
+    await minute(); // 90.5: the planned time has passed
+    expect(status.textContent).toBe("Planned time reached");
+    expect(bar.getAttribute("aria-valuetext")).toBe("1:30 of 1:30");
+
+    // From here the region must not be touched again, though the badge and
+    // the time move on.
+    const changes: string[] = [];
+    const touched = new MutationObserver((records) =>
+      changes.push(...records.map((r) => r.type)),
+    );
+    touched.observe(status, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+    });
+    await minute();
+    expect(screen.container.textContent).toContain("Over by 0:01");
+    await minute();
+    expect(screen.container.textContent).toContain("Over by 0:02");
+    await minute();
+    expect(screen.container.textContent).toContain("Over by 0:03");
+    changes.push(...touched.takeRecords().map((r) => r.type));
+    touched.disconnect();
+    expect(changes).toEqual([]);
+    expect(status.textContent).toBe("Planned time reached");
   });
 });
 
