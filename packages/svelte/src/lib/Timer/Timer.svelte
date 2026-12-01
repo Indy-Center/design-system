@@ -60,11 +60,13 @@
     />
   {/if}
   {#if view?.badge}
-    <!-- As wide for each of its words, so nothing after it moves either. -->
-    <Badge
-      size="sm"
-      variant="yellow"
-      class="min-w-28 justify-center whitespace-nowrap">{view.badge}</Badge
+    <!-- As wide for each of its words, so nothing after it moves either: its
+         longest ones sit unseen in the same cell, whatever the font. -->
+    <Badge size="sm" variant="yellow" class="whitespace-nowrap"
+      ><span
+        class="grid justify-items-center before:invisible before:[grid-area:1/1] before:content-['At_planned_time']"
+        ><span class="[grid-area:1/1]">{view.badge}</span></span
+      ></Badge
     >
   {/if}
   <span role="status" class="sr-only"
