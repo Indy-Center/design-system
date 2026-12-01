@@ -77,10 +77,6 @@ export { default as Input } from "./Input/Input.svelte";
 export { default as Link } from "./Link/Link.svelte";
 export { default as Member } from "./Member/Member.svelte";
 export { default as Modal } from "./Modal/Modal.svelte";
-export {
-  default as OnlineController,
-  type OnlineMember,
-} from "./OnlineController/OnlineController.svelte";
 export { default as PageHeader } from "./PageHeader/PageHeader.svelte";
 export { default as PageHero } from "./PageHero/PageHero.svelte";
 export { default as Pagination } from "./Pagination/Pagination.svelte";
@@ -186,7 +182,6 @@ export {
 export type { AirportInfo } from "./aviation/airport.js";
 export {
   comparePositionTypes,
-  isPosition,
   parseCallsign,
   POSITION_TYPES,
   type CallsignParts,
@@ -202,7 +197,6 @@ export {
   groupByPosition,
   type PositionGroup,
 } from "./aviation/groupByPosition.js";
-export { logoffFromInfo } from "./aviation/logoff.js";
 export {
   findPilotRating,
   findRating,

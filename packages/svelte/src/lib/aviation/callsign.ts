@@ -22,20 +22,6 @@ export function parseCallsign(callsign: string): CallsignParts | undefined {
   return middle === undefined ? { prefix, type } : { prefix, middle, type };
 }
 
-// VATUSA's position pattern, as training-tools checks it (`lib/ctrs.ts`).
-const VATUSA_POSITION =
-  /^([A-Z0-9]{2,3})(_([A-Z0-9]{1,3}))?_(DEL|GND|TWR|APP|DEP|CTR|FSS)$/;
-
-/**
- * Whether VATUSA takes the text as a position, as in a training record:
- * `IND_GND`, `IND_83_CTR`. It checks the text exactly as VATUSA will, so
- * upper-case what a member types first. `RMP` and `TMU` aren't positions to
- * VATUSA.
- */
-export function isPosition(callsign: string): boolean {
-  return VATUSA_POSITION.test(callsign);
-}
-
 /**
  * The position types, in order from the ground up: the order to list
  * positions in. VATUSA's types, plus vNAS's `RMP`. Names are the spoken

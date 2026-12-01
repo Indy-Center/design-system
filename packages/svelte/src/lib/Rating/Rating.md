@@ -8,7 +8,7 @@ description: A member's VATSIM rating as a short code in a soft chip, with the l
 - [ ] Use it for a controller's or a pilot's VATSIM rating. For any other
       short code, use `Chip`.
 - [ ] Show it only where the page asks for it: a member's menu, a profile,
-      a roster column. `Member` and `OnlineController` leave it out.
+      a roster column. `Member` leaves it out.
 - [ ] Pass the rating as the data source spells it: `5`, `"C1"` or
       `"Controller1"` all show C1. Don't look it up or shorten it first.
 - [ ] Add `kind="pilot"` for a pilot rating, or its number is read from

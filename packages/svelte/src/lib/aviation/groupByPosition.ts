@@ -15,7 +15,7 @@ export type PositionGroup<L, P extends MatchablePosition = PositionInfo> = {
 };
 
 /**
- * The feed's logins, one group per position they resolve to, so a relief
+ * Controllers' logins, one group per position they resolve to, so a relief
  * login (`IND_831_CTR`) joins the person on `IND_83_CTR`. Each login is
  * resolved as `resolvePosition` does, by its `positionId` when it has one.
  * A login that resolves to nothing is grouped by its own callsign. Groups

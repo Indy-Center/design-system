@@ -1,6 +1,6 @@
 ---
 title: Aviation helpers
-description: Plain functions for frequencies, callsigns, positions, ratings, durations and log-out times, so every app follows the same rules.
+description: Plain functions for frequencies, callsigns, positions, ratings and durations, so every app follows the same rules.
 ---
 
 ## Checklist
@@ -9,8 +9,7 @@ description: Plain functions for frequencies, callsigns, positions, ratings, dur
       position pattern, a suffix list for sorting, a rating table.
 - [ ] Pass frequencies in hertz, as vNAS gives them. VATSIM's feed gives
       megahertz (`"128.225"`); `Frequency` takes that as it is.
-- [ ] Pass callsigns upper case, as the network writes them. Upper-case
-      what a member types before `isPosition`.
+- [ ] Pass callsigns upper case, as the network writes them.
 - [ ] When the person is online, pass `resolvePosition` the vNAS position
       id (`primaryPositionId` in the vNAS feed), not just the callsign.
 - [ ] Sort positions with `comparePositionTypes`, and members by the
@@ -26,7 +25,6 @@ import {
   findRating,
   formatDuration,
   formatFrequency,
-  logoffFromInfo,
   resolvePosition,
   spokenFrequency,
 } from "@indy-center/centerline-svelte";
@@ -40,9 +38,6 @@ resolvePosition("IND_831_CTR", positions);
 
 findRating("Controller1")?.long; // "Enroute Controller"
 formatDuration(83, "short"); // "1 h 23 m"
-
-// A 2051Z log-in with "Off at 0130Z" in the info: 0130Z the next day.
-logoffFromInfo("Off at 0130Z", "2026-10-20T20:51:00Z");
 ```
 
 ## Frequencies
@@ -75,7 +70,6 @@ one point five".
 | Function or value            | Returns                                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------------------------- |
 | `parseCallsign(callsign)`    | `{ prefix, middle?, type }`: `IND_83_CTR` is `IND`, `83`, `CTR`. Undefined for a pilot's `AAL123`. |
-| `isPosition(callsign)`       | Whether VATUSA takes it as a position (`IND_GND`, `IND_83_CTR`). `RMP` and `TMU` aren't.           |
 | `POSITION_TYPES`             | `{ type, name }` from the ground up: DEL, RMP, GND, TWR, APP, DEP, CTR, FSS.                       |
 | `comparePositionTypes(a, b)` | For `sort`: callsigns by type, other types and non-callsigns last, ties in the order given.        |
 
@@ -110,12 +104,12 @@ read (see the positions lookup's page).
 
 ## Grouping who's online by position
 
-`groupByPosition(logins, positions)` takes the feed's logins, each with a
-`callsign` and, from the vNAS feed, a `positionId`, and returns one
+`groupByPosition(logins, positions)` takes logins, each with a `callsign`
+and, where you have it, vNAS's `positionId`, and returns one
 `{ callsign, position, logins }` per position they resolve to, as
 `resolvePosition` resolves them. A relief login (`IND_831_CTR`) joins the
-person on `IND_83_CTR`, so `OnlineController` shows the position once with
-both names. `callsign` is the position's, or the login's own when it
+person on `IND_83_CTR`, so a list shows the position once with both names.
+`callsign` is the position's, or the login's own when it
 resolves to nothing; then `position` is undefined, and only logins with
 that same callsign share its group. Groups come in the order of their
 first login, and the logins in each in the order given.
@@ -131,26 +125,22 @@ groupByPosition(
 // [{ callsign: "IND_83_CTR", position: { … }, logins: [Jordan, Alex] }]
 ```
 
-## Log-out times
+To list who's on, put the parts together: a `Position`, then each person's
+`Member` and how long they've been on.
 
-`logoffFromInfo(info, loggedInAt)` is when a controller said they'd log
-out, from their controller info: the first `2330z` or `2330Z` in it
-(24-hour Zulu, HH 00–23, MM 00–59), as its next occurrence at or after
-`loggedInAt`. `info` is the text, or VATSIM's lines of it (`text_atis`);
-`loggedInAt` is a `Date`, an ISO string or milliseconds.
-
-| Info, logged in at 2051Z on 20 Oct | Returns         |
-| ---------------------------------- | --------------- |
-| "Off at 2330z"                     | 2330Z on 20 Oct |
-| "Training session until 0130Z"     | 0130Z on 21 Oct |
-| "Not 2460Z but 2300Z"              | 2300Z on 20 Oct |
-| "Closing at 2460Z"                 | undefined       |
-| "Runway 23 in use, ATIS on 128.82" | undefined       |
-| "Until 2330", "Ref A2330Z"         | undefined       |
-
-A time that can't be one (`2460Z`) is passed over. Digits without a `Z`,
-or inside a longer word or number, aren't read. Once bookings run, a
-booking's end wins over this; `OnlineController` does that for you.
+```svelte
+{#each groupByPosition(online, data.positions) as group (group.callsign)}
+  <li>
+    <Position callsign={group.callsign} positionId={group.position?.id} />
+    {#each group.logins as login (login.cid)}
+      <p>
+        <Member name={login.name} />
+        on for <Time value={login.loggedInAt} show="relative" />
+      </p>
+    {/each}
+  </li>
+{/each}
+```
 
 ## Airports
 
