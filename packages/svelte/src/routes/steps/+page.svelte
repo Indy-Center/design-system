@@ -41,8 +41,7 @@
     },
     {
       label: "Orientation flight",
-      state: "void",
-      said: "voided",
+      state: "cancelled",
       date: "20 March 2026",
       detail: "Booked in error.",
     },

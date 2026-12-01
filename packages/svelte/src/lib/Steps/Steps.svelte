@@ -5,12 +5,18 @@
     label: string;
     /**
      * Whether the step is behind them (`done`), the one they're on
-     * (`current`) or to come (`upcoming`); or `unmet` (not met), `skipped`
-     * (credited without being done), `void` (cancelled) or `note` (a line in
-     * the history that isn't a stage).
+     * (`current`) or to come (`upcoming`); or `unmet` (tried and not met),
+     * `skipped` (not needed), `cancelled`, or `note` (a line in the history
+     * that isn't a stage).
      */
     state:
-      "done" | "current" | "upcoming" | "unmet" | "skipped" | "void" | "note";
+      | "done"
+      | "current"
+      | "upcoming"
+      | "unmet"
+      | "skipped"
+      | "cancelled"
+      | "note";
     /**
      * What a screen reader says after the label, shown to no one: "not
      * passed", "credited". Without it a `done` step says "done", a `current`
@@ -82,12 +88,12 @@
       ariaCurrent: undefined,
       said: "skipped",
     },
-    void: {
+    cancelled: {
       path: "M12 2C17.5 2 22 6.5 22 12S17.5 22 12 22 2 17.5 2 12 6.5 2 12 2M12 4C10.1 4 8.4 4.6 7.1 5.7L18.3 16.9C19.3 15.5 20 13.8 20 12C20 7.6 16.4 4 12 4M16.9 18.3L5.7 7.1C4.6 8.4 4 10.1 4 12C4 16.4 7.6 20 12 20C13.9 20 15.6 19.4 16.9 18.3Z",
       icon: "text-muted-foreground",
       label: "text-muted-foreground",
       ariaCurrent: undefined,
-      said: "void",
+      said: "cancelled",
     },
     note: {
       path: "M12 8A4 4 0 0 0 8 12A4 4 0 0 0 12 16A4 4 0 0 0 16 12A4 4 0 0 0 12 8Z",
@@ -127,14 +133,16 @@
             {/if}
           </span>
           {#if step.date || step.link}
-            <span class="flex flex-col items-end text-xs">
+            <!-- Both start at one edge, so they line up under the label when
+                 they wrap below it. -->
+            <span class="flex flex-col items-start text-xs">
               {#if step.date}
                 <span class="text-muted-foreground">{step.date}</span>
               {/if}
               {#if step.link}
                 <Link
                   href={step.link.href}
-                  class="inline-flex min-h-11 min-w-11 items-center justify-end"
+                  class="inline-flex min-h-11 min-w-11 items-center"
                   >{step.link.text}</Link
                 >
               {/if}

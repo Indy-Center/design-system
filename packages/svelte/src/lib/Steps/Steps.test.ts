@@ -142,7 +142,7 @@ describe("Steps", () => {
   const more: Step[] = [
     { label: "Ground exam", state: "unmet", said: "not passed" },
     { label: "Tower exam", state: "skipped", said: "credited" },
-    { label: "Approach exam", state: "void", said: "voided" },
+    { label: "Approach exam", state: "cancelled", said: "withdrawn" },
     { label: "Moved from Indy", state: "note", said: "already passed" },
   ];
 
@@ -154,7 +154,7 @@ describe("Steps", () => {
     expect(items.map(readOut)).toEqual([
       "Ground exam (not passed)",
       "Tower exam (credited)",
-      "Approach exam (voided)",
+      "Approach exam (withdrawn)",
       "Moved from Indy (already passed)",
     ]);
     expect(items.map(onScreen)).toEqual([
@@ -172,7 +172,7 @@ describe("Steps", () => {
     expect(screen.getByRole("listitem").elements().map(readOut)).toEqual([
       "Ground exam (unmet)",
       "Tower exam (skipped)",
-      "Approach exam (void)",
+      "Approach exam (cancelled)",
       "Moved from Indy (note)",
     ]);
   });
@@ -223,7 +223,7 @@ describe("Steps", () => {
     ] as const) {
       await expect.element(path).toHaveStyle({ fill });
     }
-    // A void step's label is muted, as an upcoming one's is.
+    // A cancelled step's label is muted, as an upcoming one's is.
     await expect
       .element(screen.getByText(/^Approach exam/))
       .toHaveStyle({ color: role("muted-foreground", "light") });
@@ -260,6 +260,29 @@ describe("Steps", () => {
       "Ground exam (done) 2 November 2026 View the result",
       "Tower exam",
     ]);
+  });
+
+  test("lines up the date and link under the label when they wrap below it", async () => {
+    const screen = await renderIn("light", Steps, {
+      steps: [
+        {
+          label: "Application received",
+          state: "done",
+          date: "3 March 2026",
+          link: { href: "/a", text: "Read the application" },
+        },
+      ],
+      style: "width: 220px",
+    });
+    const box = (text: string | RegExp) =>
+      screen.getByText(text).first().element().getBoundingClientRect();
+    const label = box(/^Application received/);
+    const date = box("3 March 2026");
+    expect(date.top).toBeGreaterThanOrEqual(label.bottom - 1);
+    expect(Math.abs(date.left - label.left)).toBeLessThan(1);
+    expect(
+      Math.abs(box("Read the application").left - label.left),
+    ).toBeLessThan(1);
   });
 
   test("shows a link with no date, and takes a null link", async () => {
