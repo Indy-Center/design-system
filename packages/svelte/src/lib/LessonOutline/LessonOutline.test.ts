@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { role } from "../../../test/roles.ts";
 import { renderIn } from "../../../test/schemes.ts";
 import LessonOutline, { type OutlineItem } from "./LessonOutline.svelte";
 
@@ -297,6 +298,23 @@ describe("LessonOutline", () => {
       await expect.element(summary()).toHaveFocus();
       await userEvent.keyboard("{Enter}");
       await expect.element(screen.getByText("Weigh the flour")).toBeVisible();
+    });
+  });
+
+  test("takes its roles", async () => {
+    const screen = await renderIn("light", LessonOutline, { items });
+    await expect
+      .element(screen.getByText("Warm up"))
+      .toHaveStyle({ color: role("foreground", "light") });
+    await expect
+      .element(screen.getByText("Feed the starter.", { exact: false }))
+      .toHaveStyle({ color: role("foreground-soft", "light") });
+    await expect
+      .element(screen.getByText("1", { exact: true }))
+      .toHaveStyle({ color: role("muted-foreground", "light") });
+    await expect.element(screen.getByRole("list").first()).toHaveStyle({
+      backgroundColor: role("card", "light"),
+      borderTopColor: role("border", "light"),
     });
   });
 

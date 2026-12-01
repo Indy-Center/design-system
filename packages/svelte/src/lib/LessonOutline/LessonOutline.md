@@ -90,8 +90,12 @@ must be relative or use `http:`, `https:`, `mailto:` or `tel:`; any other
 
 ## Server and browser
 
-The server draws every item open, so the page reads without scripts.
-Folding a ticked item is the browser's own.
+The server draws the outline from `ticked` as it stands: an item that
+isn't ticked is drawn with everything under it, and a ticked top-level
+item is drawn folded, with its "Details" button, so the page reads
+without scripts. The "Details" button is a native `<details>`, so a
+folded item opens without script. Ticking, and the fold that follows a
+tick, need the page's script.
 
 ## Looks
 
