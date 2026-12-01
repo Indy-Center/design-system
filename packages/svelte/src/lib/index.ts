@@ -70,11 +70,6 @@ export { default as Header, type HeaderMember } from "./Header/Header.svelte";
 export { default as Heading } from "./Heading/Heading.svelte";
 export { default as Icon } from "./Icon/Icon.svelte";
 export { default as Input } from "./Input/Input.svelte";
-export {
-  default as LessonOutline,
-  type OutlineItem,
-  type OutlineResource,
-} from "./LessonOutline/LessonOutline.svelte";
 export { default as Link } from "./Link/Link.svelte";
 export { default as Member } from "./Member/Member.svelte";
 export { default as Modal } from "./Modal/Modal.svelte";
@@ -107,14 +102,6 @@ export { default as Switch } from "./Switch/Switch.svelte";
 export { default as Table } from "./Table/Table.svelte";
 export { default as TableOfContents } from "./TableOfContents/TableOfContents.svelte";
 export { default as Tabs, type Tab } from "./Tabs/Tabs.svelte";
-export {
-  default as TaskRows,
-  type TaskArea,
-  type TaskCitation,
-  type TaskHeading,
-  type TaskRow,
-} from "./TaskRows/TaskRows.svelte";
-export { default as TeacherNote } from "./TeacherNote/TeacherNote.svelte";
 export { default as Text } from "./Text/Text.svelte";
 export { default as Textarea } from "./Textarea/Textarea.svelte";
 export { default as Th, type ThScope } from "./Table/Th.svelte";
