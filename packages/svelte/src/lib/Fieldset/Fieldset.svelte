@@ -15,6 +15,8 @@
       legend: string;
       /** Says "(required)" by the legend, and makes each radio in it required. */
       required?: boolean;
+      /** Lays the options out in a row that wraps when there is no room, instead of stacking them. */
+      inline?: boolean;
       /** The options: `Radio`s or `Checkbox`es. */
       children: Snippet;
     };
@@ -24,6 +26,7 @@
     hint,
     error,
     required = false,
+    inline = false,
     children,
     "aria-describedby": callersDescribedBy,
     class: className,
@@ -54,7 +57,12 @@
       <RequiredMark announced />
     {/if}
   </legend>
-  <div class="flex flex-col">
+  <!-- Rows of 44px touch; cards (ChoiceCard) stacked here keep apart. -->
+  <div
+    class={inline
+      ? "flex flex-wrap gap-x-6"
+      : "flex flex-col [&>[data-choice-card]:not(:last-child)]:mb-3"}
+  >
     {@render children()}
   </div>
   <Description {id} {hint} {error} />

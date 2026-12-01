@@ -16,8 +16,7 @@
 <div class="mb-6 max-w-prose space-y-4">
   <p>
     A choice applies to the whole page at once, so Light and Dark turn the light
-    columns below too; the dark ones stay dark. Reload, and the server serves
-    it.
+    boxes below too; the dark ones stay dark. Reload, and the server serves it.
   </p>
   <p>
     Served with <code class="font-mono">fallback: '{fallback}'</code>.

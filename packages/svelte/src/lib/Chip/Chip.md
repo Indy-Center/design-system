@@ -11,10 +11,9 @@ description: A small mono label for a short code, such as operating initials, a 
       which shows its long name and a solo's expiry. For a word or two of
       plain text ("Draft", "Member perk"), use `Badge`. For a chip that
       turns a filter on and off, use `FilterChip`.
-- [ ] Pick `variant` for what it shows: `initials` for operating
-      initials; `senior`, `training` or `team` for a staff group;
-      `certification`, `endorsement` or `solo` for those credentials;
-      `muted` (the default) for anything else.
+- [ ] Leave it `muted` unless the colour tells kinds of code apart, such as
+      one hue for each group in a staff list. Then use each hue for one
+      kind across the app, and say the kind in words somewhere too.
 - [ ] When the code needs explaining ("HY" is someone's initials), say so
       in text a screen reader reaches: a visually hidden suffix, or an
       `<abbr title>` around the code.
@@ -26,47 +25,46 @@ description: A small mono label for a short code, such as operating initials, a 
 ```svelte
 <script>
   import { Chip, Icon } from "@indy-center/centerline-svelte";
-  import { mdiSchool } from "@mdi/js";
+  import { mdiStar } from "@mdi/js";
 </script>
 
-<Chip variant="initials">HY</Chip>
-<Chip variant="senior">ATM</Chip>
 <Chip>S3</Chip>
+<Chip variant="indigo">HY</Chip>
 
-<Chip variant="training">
-  {#snippet icon()}<Icon path={mdiSchool} />{/snippet}
-  INS
+<Chip variant="amber">
+  {#snippet icon()}<Icon path={mdiStar} />{/snippet}
+  ATM
 </Chip>
 ```
 
 ## Props
 
-| Prop       | Type                                                                                                      | Notes                                                   |
-| ---------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `variant`  | `"muted" \| "initials" \| "senior" \| "training" \| "team" \| "certification" \| "endorsement" \| "solo"` | `"muted"` by default. All eight are in `CHIP_VARIANTS`. |
-| `icon`     | `Snippet`                                                                                                 | An icon before the code. Hidden from screen readers.    |
-| `children` | `Snippet`                                                                                                 | Required. The code.                                     |
-| `class`    | `string`                                                                                                  | Added after Chip's own classes. Layout only.            |
-| others     | `<span>` attributes                                                                                       | Passed to the `<span>`.                                 |
+| Prop       | Type                                                                                      | Notes                                                   |
+| ---------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `variant`  | `"muted" \| "info" \| "warning" \| "indigo" \| "amber" \| "rose" \| "slate" \| "emerald"` | `"muted"` by default. All eight are in `CHIP_VARIANTS`. |
+| `icon`     | `Snippet`                                                                                 | An icon before the code. Hidden from screen readers.    |
+| `children` | `Snippet`                                                                                 | Required. The code.                                     |
+| `class`    | `string`                                                                                  | Added after Chip's own classes. Layout only.            |
+| others     | `<span>` attributes                                                                       | Passed to the `<span>`.                                 |
 
 ## Looks
 
 Mono, 12px, semibold, with 6px corners.
 
-| Variant         | Fill                                      | Text         |
-| --------------- | ----------------------------------------- | ------------ |
-| `muted`         | `muted` (`#E2E8F0` light, `#334155` dark) | `foreground` |
-| `initials`      | `indigo-600`                              | white        |
-| `senior`        | `amber-700`                               | white        |
-| `training`      | `rose-700`                                | white        |
-| `team`          | `slate-600`                               | white        |
-| `certification` | `emerald-700`                             | white        |
-| `endorsement`   | `info` at 20%                             | `foreground` |
-| `solo`          | `warning` at 20%                          | `foreground` |
+| Variant   | Fill                                      | Text         |
+| --------- | ----------------------------------------- | ------------ |
+| `muted`   | `muted` (`#E2E8F0` light, `#334155` dark) | `foreground` |
+| `info`    | `info` at 20%                             | `foreground` |
+| `warning` | `warning` at 20%                          | `foreground` |
+| `indigo`  | `indigo-600`                              | white        |
+| `amber`   | `amber-700`                               | white        |
+| `rose`    | `rose-700`                                | white        |
+| `slate`   | `slate-600`                               | white        |
+| `emerald` | `emerald-700`                             | white        |
 
-The roles have no hues for most of these, so those variants use
-Tailwind's. Their fills are solid and the same in both schemes, and white
-text passes 4.5:1 on each, on any surface. `endorsement` and `solo` are
+The roles have no hues for the last five, so those use Tailwind's. Their
+fills are solid and the same in both schemes, and white text passes 4.5:1
+on each, on any surface. `info` and `warning` are
 tints of roles, so they follow the scheme; their text is `foreground`,
 since `info` and `warning` text fall short of 4.5:1 on their own tint in
 light.

@@ -1,26 +1,28 @@
+<script lang="ts" module>
+  /** A heading on the page, for its contents list. */
+  export type ContentsHeading = {
+    /** 1–6. Only 2 and 3 are listed. */
+    level: number;
+    /** Its words. */
+    text: string;
+    /** Its element's `id`, which the link goes to. */
+    id: string;
+  };
+</script>
+
 <script lang="ts">
   import type { HTMLAttributes } from "svelte/elements";
   import Link from "../Link/Link.svelte";
-  import {
-    documentHeadings,
-    headingId,
-    type DocumentHeading,
-    type HeadingIdFunction,
-  } from "../RichText/headings.js";
-  import type { RichTextState } from "../RichText/nodes.js";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    /** The same rich-text field `RichText` draws. */
-    content: RichTextState | null | undefined;
-    /** The same function given to `RichText`, so the ids match. */
-    headingId?: HeadingIdFunction;
+  type Props = Omit<HTMLAttributes<HTMLElement>, "children"> & {
+    /** The page's headings, in order. `documentHeadings` reads them from rich text. */
+    headings: readonly ContentsHeading[];
     /** Names the navigation for screen readers. "Contents" by default. */
     label?: string;
   };
 
   let {
-    content,
-    headingId: id = headingId,
+    headings,
     label = "Contents",
     class: className,
     ...rest
@@ -28,9 +30,9 @@
 
   // The h2s, each with the h3s after it. An h3 before any h2 stands on its own.
   const sections = $derived.by(() => {
-    const result: { heading: DocumentHeading; children: DocumentHeading[] }[] =
+    const result: { heading: ContentsHeading; children: ContentsHeading[] }[] =
       [];
-    for (const heading of documentHeadings(content, id)) {
+    for (const heading of headings) {
       if (heading.level === 2) result.push({ heading, children: [] });
       else if (heading.level === 3) {
         const last = result.at(-1);

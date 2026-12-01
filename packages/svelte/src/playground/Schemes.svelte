@@ -1,6 +1,7 @@
 <script lang="ts">
-  // Shows one specimen three times: on a light page, on a dark page, and in
-  // the dark header on a light page (the guide's framed light).
+  // Shows one specimen three times, stacked so each has the page's width: on
+  // a light page, on a dark page, and in the dark header on a light page
+  // (the guide's framed light).
   import type { Snippet } from "svelte";
 
   let { children }: { children: Snippet } = $props();
@@ -11,7 +12,7 @@
 
 <!-- grid-cols-1, not an implicit column: that column grows to its widest
      content (a code block, a wide table) instead of letting it scroll. -->
-<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+<div class="grid grid-cols-1 gap-4">
   <section class="rounded-lg border border-border bg-background p-4">
     <h2 class={label}>Light</h2>
     <div class="text-foreground-soft">{@render children()}</div>

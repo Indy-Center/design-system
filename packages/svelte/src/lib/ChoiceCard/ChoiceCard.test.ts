@@ -162,6 +162,24 @@ describe("ChoiceCard", () => {
     expect(approach.top - tower.bottom).toBe(12);
   });
 
+  // 0.3.1's cards had a margin of their own, so a grid's gap came out 8px
+  // plus 12px.
+  test("in a grid, the grid's gap is the only space", async () => {
+    const screen = await renderIn("light", Cards, {
+      type: "radio",
+      grid: true,
+    });
+    const card = (name: string) =>
+      screen.getByText(name, { exact: true }).element().closest("label")!
+        .parentElement!;
+    const tower = card("Tower").getBoundingClientRect();
+    const approach = card("Approach").getBoundingClientRect();
+    const center = card("Center").getBoundingClientRect();
+    expect(approach.top - tower.bottom).toBe(8);
+    expect(center.top - approach.bottom).toBe(8);
+    await expect.element(card("Tower")).toHaveStyle({ marginBottom: "0px" });
+  });
+
   test("is at least 44px tall, with a caller's class on the card", async () => {
     const screen = await renderIn("light", ChoiceCard, {
       type: "checkbox",

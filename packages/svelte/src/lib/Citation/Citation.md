@@ -10,8 +10,8 @@ description: Where a text comes from, such as the FAA's JO 7110.65 at 3-7-2, wit
       `citation` block, drawn by [`RichText`](../RichText/RichText.md); in
       a sentence, or in a `reference` [`Callout`](../Callout/Callout.md)
       for "for more, see …".
-- [ ] Give the `source` its name and edition, and a `url` or an attached
-      file for it. Don't copy the source's text into the document.
+- [ ] Give the source's `name` and `edition`, and `href`, the page or file
+      it is read at. Don't copy the source's text into the document.
 - [ ] Write `at` as the source numbers its own parts: "3-7-2",
       "Chapter 4", "Appendix B". Link to the whole source, never to a
       paragraph inside an FAA order: the FAA renumbered its anchors with
@@ -28,33 +28,32 @@ description: Where a text comes from, such as the FAA's JO 7110.65 at 3-7-2, wit
 <p>
   Hold departures behind a heavy for two minutes, per
   <Citation
-    source={{
-      name: "JO 7110.65",
-      edition: "BB",
-      url: "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/",
-    }}
+    name="JO 7110.65"
+    edition="BB"
     at="3-9-6"
+    href="https://www.faa.gov/air_traffic/publications/atpubs/atc_html/"
   />.
 </p>
 ```
 
 ## Props
 
-| Prop     | Type                                                                        | Notes                                                           |
-| -------- | --------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `source` | `{ name: string; edition?: string; url?: string; file?: { url?: string } }` | Required. Its name and edition are written in the `<cite>`.     |
-| `at`     | `string`                                                                    | The place in the source. A link when the source has an address. |
-| `class`  | `string`                                                                    | Added to the outer `<span>`. Layout only.                       |
-| others   | `<span>` attributes                                                         | Passed to the `<span>`.                                         |
+| Prop      | Type                | Notes                                                        |
+| --------- | ------------------- | ------------------------------------------------------------ |
+| `name`    | `string`            | Required. The source's name, in the `<cite>`.                |
+| `edition` | `string`            | Its edition, after the name.                                 |
+| `at`      | `string`            | The place in the source. A link when there is an `href`.     |
+| `href`    | `string`            | Where the source is read. Not shown without an `at` to link. |
+| `class`   | `string`            | Added to the outer `<span>`. Layout only.                    |
+| others    | `<span>` attributes | Passed to the `<span>`.                                      |
 
-`CitationSource` is exported as a type. The `citation` block's `source` has
-the same fields, with an `id`.
+In CMS rich text, `RichText` fills these from the `citation` block's source,
+linking to its `url`, or else to its file.
 
 ## What it shows
 
 - `JO 7110.65 BB` in a `<cite>`, then `3-7-2` after it.
-- The place links to the source's `url`. With no `url`, it links to the
-  attached file. With neither, it is plain text.
+- The place links to `href`. With none, it is plain text.
 - The address must be relative or use `http:`, `https:`, `mailto:` or
   `tel:`; any other (`javascript:`, `data:`) leaves the place plain text.
 - With no `at`, only the source's name and edition.

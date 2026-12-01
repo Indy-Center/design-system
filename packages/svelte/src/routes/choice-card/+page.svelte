@@ -63,6 +63,18 @@
         value="training"
       />
     </Fieldset>
+
+    <Fieldset legend="Hangar (in a grid)">
+      <div class="grid gap-2 sm:grid-cols-2">
+        <ChoiceCard type="radio" label="North" name="hangar" value="n">
+          Nearest the fuel pump.
+        </ChoiceCard>
+        <ChoiceCard type="radio" label="South" name="hangar" value="s">
+          Nearest the runway.
+        </ChoiceCard>
+        <ChoiceCard type="radio" label="East" name="hangar" value="e" />
+      </div>
+    </Fieldset>
   </form>
 </Schemes>
 

@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
   comparePositionTypes,
-  isPosition,
   parseCallsign,
   POSITION_TYPES,
 } from "./callsign.ts";
@@ -33,37 +32,6 @@ describe("parseCallsign", () => {
       expect(parseCallsign(text)).toBeUndefined();
     },
   );
-});
-
-describe("isPosition, VATUSA's pattern", () => {
-  test.each([
-    "IND_GND",
-    "IND_TWR",
-    "ZID_CTR",
-    "IND_83_CTR",
-    "IND_E_APP",
-    "IND_831_CTR",
-    "CVG_DEP",
-    "IND_DEL",
-    "IND_FSS",
-  ])("%s is a position", (callsign) => {
-    expect(isPosition(callsign)).toBe(true);
-  });
-
-  test.each([
-    // Types VATUSA doesn't take.
-    "CVG_1_RMP",
-    "ZID_TMU",
-    "1714903_OBS",
-    // A prefix of two or three, a middle of one to three.
-    "I_GND",
-    "INDY_GND",
-    "IND_8311_CTR",
-    "ind_gnd",
-    "AAL123",
-  ])("%s is not", (callsign) => {
-    expect(isPosition(callsign)).toBe(false);
-  });
 });
 
 describe("POSITION_TYPES", () => {

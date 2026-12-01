@@ -8,9 +8,9 @@ description: A member's certification, endorsement or solo as a short code in a 
 - [ ] Use it for a certification, an endorsement or a solo a member
       holds: a roster, a profile, an event's requirements. For a VATSIM
       rating, use `Rating`.
-- [ ] Pass the `code`, the long `name` and the `kind` as training gives
-      them. Don't look them up or shorten them in the app: training holds
-      the names and who holds what.
+- [ ] Pass the `code`, the long `name` and the `kind` as they are issued,
+      without shortening them. Pass a `name` or `kind` the source doesn't
+      have as it comes, `null` or left out.
 - [ ] Pass a solo's expiry as `until`; the chip writes "until 3 Nov".
 - [ ] Add `focusable` where a page has only a few credentials (a
       profile), so a keyboard can reach the long name. Leave it off in a
@@ -45,13 +45,13 @@ description: A member's certification, endorsement or solo as a short code in a 
 | ----------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `code`      | `string`                                     | Required. The short code: `"S-GC"`, `"APP-SOLO"`.                                                                              |
 | `name`      | `string`                                     | The long name: `"Simple Ground Control"`. Without it, the code shows alone, with no tooltip.                                   |
-| `kind`      | `"certification" \| "endorsement" \| "solo"` | Required. Sets the colour. `CredentialKind`, exported from the package.                                                        |
+| `kind`      | `"certification" \| "endorsement" \| "solo"` | Sets the colour; without one, `muted`. `CredentialKind`, exported from the package.                                            |
 | `until`     | `Date \| string`                             | A solo's expiry: a date (`"2026-11-03"`), or a `Date` or ISO instant with its zone, read in Zulu. Shown for any kind given it. |
 | `focusable` | `boolean`                                    | Makes it a tab stop, when it has a `name`. `false` by default.                                                                 |
 | `class`     | `string`                                     | Added to the `Tooltip` box round the chip. Layout only.                                                                        |
 | others      | `<span>` attributes                          | Passed to the chip's `<span>`.                                                                                                 |
 
-Without a `name`, the chip has no `Tooltip` box, so it takes `class` as
+`name`, `kind` and `until` may be `null`. Without a `name`, the chip has no `Tooltip` box, so it takes `class` as
 well as the other attributes, and it is no tab stop. A date-time string
 without a zone (`"2026-11-03T22:00"`) is read in the device's zone, so
 the server and the browser may disagree on its day: pass a date alone or
@@ -70,11 +70,12 @@ an instant with its zone.
 `Chip`, mono, 12px, semibold; the expiry in the body font at normal
 weight.
 
-| Kind            | Chip variant    | Fill                 | Text         |
-| --------------- | --------------- | -------------------- | ------------ |
-| `certification` | `certification` | `emerald-700`, solid | white        |
-| `endorsement`   | `endorsement`   | `info` at 20%        | `foreground` |
-| `solo`          | `solo`          | `warning` at 20%     | `foreground` |
+| Kind            | Chip variant | Fill                 | Text         |
+| --------------- | ------------ | -------------------- | ------------ |
+| `certification` | `emerald`    | `emerald-700`, solid | white        |
+| `endorsement`   | `info`       | `info` at 20%        | `foreground` |
+| `solo`          | `warning`    | `warning` at 20%     | `foreground` |
+| none            | `muted`      | `muted`              | `foreground` |
 
 The text passes 4.5:1 on each, on the page and on a card, in every
 scheme. The long name shows in a `Tooltip` above the chip (below when

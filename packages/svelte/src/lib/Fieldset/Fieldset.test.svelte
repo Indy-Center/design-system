@@ -13,12 +13,14 @@
     error?: string;
     /** The Fieldset's `required`. */
     required?: boolean;
+    /** The Fieldset's `inline`. */
+    inline?: boolean;
   };
 
-  let { options, error, required }: Props = $props();
+  let { options, error, required, inline }: Props = $props();
 </script>
 
-<Fieldset legend="Position" {error} {required}>
+<Fieldset legend="Position" {error} {required} {inline}>
   {#if options === "checkbox"}
     <Checkbox label="Ground" name="position" value="gnd" />
     <Checkbox label="Tower" name="position" value="twr" />

@@ -172,9 +172,6 @@ export function tableParts(table: TableNode): {
   };
 }
 
-/** The resized copies an image's `srcset` lists, smallest first; `logo` is left out. */
-const SRCSET_SIZES = ["thumbnail", "large", "banner"];
-
 /** The reading column's width, for an image's `sizes`: Prose's 65ch. */
 export const READING_SIZES = "(min-width: 65ch) 65ch, 100vw";
 
@@ -206,8 +203,9 @@ export function uploadDrawing(node: UploadNode): UploadDrawing {
       name: file.filename || file.url.split("/").at(-1) || file.url,
     };
   }
+  // Every resized copy of the same picture, whatever the CMS calls its sizes.
   const candidates = [
-    ...SRCSET_SIZES.map((name) => file.sizes?.[name]),
+    ...Object.values(file.sizes ?? {}).filter((size) => !isCropped(size, file)),
     { url: file.url, width: file.width },
   ].filter((size) => size?.url && size.width) as {
     url: string;
@@ -227,6 +225,20 @@ export function uploadDrawing(node: UploadNode): UploadDrawing {
     height: file.height ?? undefined,
     alt: file.alt ?? "",
   };
+}
+
+type Dimensions = { width?: number | null; height?: number | null };
+
+/** Whether a copy has another shape than the original. Rounding moves its sides by less than a pixel. */
+function isCropped(
+  copy: Dimensions | null | undefined,
+  original: Dimensions,
+): boolean {
+  if (!copy?.width || !copy.height || !original.width || !original.height)
+    return false;
+  const height = (copy.width * original.height) / original.width;
+  const width = (copy.height * original.width) / original.height;
+  return Math.abs(height - copy.height) > 1 && Math.abs(width - copy.width) > 1;
 }
 
 function isImage(file: UploadDocument): boolean {

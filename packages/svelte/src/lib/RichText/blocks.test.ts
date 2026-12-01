@@ -54,9 +54,14 @@ describe("each block's fields fit its component's props", () => {
     expectTypeOf<AsProps<CalloutBlock>>().toExtend<
       ComponentProps<typeof Callout>
     >();
-    expectTypeOf<AsProps<CitationBlock>>().toExtend<
-      ComponentProps<typeof Citation>
-    >();
+    // `source` is mapped: its name and edition are Citation's own props,
+    // and its `url` or file the `href`.
+    expectTypeOf<
+      Omit<AsProps<CitationBlock>, "source"> &
+        Pick<AsProps<CitationBlock>["source"], "name" | "edition"> & {
+          href?: AsProps<CitationBlock>["source"]["url"];
+        }
+    >().toExtend<ComponentProps<typeof Citation>>();
     // Disclosure's summary is a snippet; the block's is text, which its
     // snippet draws as the summary's line.
     expectTypeOf<DisclosureBlock["summary"]>().toEqualTypeOf<string>();

@@ -182,7 +182,7 @@ const upload = (value: UploadNode["value"]): UploadNode => ({
 const none = { url: null, width: null, height: null };
 
 describe("uploadDrawing", () => {
-  test("an image lists its sizes and itself in srcset, smallest first, without logo or a size Payload didn't make", () => {
+  test("an image lists its sizes and itself in srcset, smallest first, without a cropped one or a size Payload didn't make", () => {
     expect(
       uploadDrawing(
         upload({
@@ -191,17 +191,18 @@ describe("uploadDrawing", () => {
           width: 800,
           height: 600,
           sizes: {
-            logo: { url: "/m/runway-256.png", width: 256, height: 192 },
-            thumbnail: { url: "/m/runway-400.png", width: 400, height: 300 },
+            medium: { url: "/m/runway-401.png", width: 401, height: 301 },
+            small: { url: "/m/runway-256.png", width: 256, height: 192 },
+            square: { url: "/m/runway-300.png", width: 300, height: 300 },
             large: none,
-            banner: none,
           },
         }),
       ),
     ).toEqual({
       kind: "image",
       src: "/m/runway.png",
-      srcset: "/m/runway-400.png 400w, /m/runway.png 800w",
+      srcset:
+        "/m/runway-256.png 256w, /m/runway-401.png 401w, /m/runway.png 800w",
       width: 800,
       height: 600,
       alt: "Runway 23",

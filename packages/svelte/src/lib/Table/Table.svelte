@@ -66,6 +66,9 @@
       "[&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_td]:text-foreground-soft",
       "[&_tbody_th]:py-3 [&_tbody_th]:align-top [&_tbody_th]:font-medium",
       "[&_tr]:border-t [&_tr]:border-border [&_thead_tr:first-child]:border-t-0",
+      // A second row that carries on the one above (`data-continues`): no
+      // line between, and its cells sit close under the first's.
+      "[&_tr[data-continues]]:border-t-0 [&_tr[data-continues]_:is(td,th)]:pt-0",
     ]}
   >
     <caption id="{id}-caption" class={{ "sr-only": hideCaption }}

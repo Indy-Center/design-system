@@ -1,5 +1,6 @@
 <script lang="ts">
   import {
+    documentHeadings,
     RichText,
     TableOfContents,
     setPositions,
@@ -31,7 +32,7 @@
   Contents and heading anchors
 </h2>
 <Schemes>
-  <TableOfContents content={lessonPlanBody} class="mb-4" />
+  <TableOfContents headings={documentHeadings(lessonPlanBody)} class="mb-4" />
   <RichText content={lessonPlanBody} {linkHref} />
 </Schemes>
 

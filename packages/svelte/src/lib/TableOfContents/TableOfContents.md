@@ -1,17 +1,17 @@
 ---
 title: TableOfContents
-description: A list of links to a document's h2 and h3 headings, read from the same JSON RichText draws.
+description: A list of links to a page's h2 and h3 headings.
 ---
 
 ## Checklist
 
-- [ ] Use `TableOfContents` beside a `RichText` page, with the same
-      `content`. It reads the headings from the JSON, so it works with no
-      script.
-- [ ] If `RichText` gets your own `headingId`, give `TableOfContents` the
-      same one: both take their ids from `documentHeadings`, so the links
-      then match the headings.
-- [ ] Put it before the document or beside it, outside the `RichText`.
+- [ ] Use it beside a long page or document, with that page's headings in
+      order, each with the `id` on its element.
+- [ ] For a [`RichText`](../RichText/RichText.md) document, pass
+      `documentHeadings(content)`, which gives the ids `RichText` writes.
+      If `RichText` gets your own `headingId`, pass `documentHeadings` the
+      same one.
+- [ ] Put it before the document or beside it, outside it.
 - [ ] Don't colour it or change its sizes. `class` is for layout only, such
       as a margin.
 - [ ] Leave it out of a short document: with no `h2` or `h3` it draws
@@ -21,31 +21,48 @@ description: A list of links to a document's h2 and h3 headings, read from the s
 
 ```svelte
 <script>
-  import { RichText, TableOfContents } from "@indy-center/centerline-svelte";
+  import {
+    documentHeadings,
+    RichText,
+    TableOfContents,
+  } from "@indy-center/centerline-svelte";
 
   let { data } = $props();
 </script>
 
-<TableOfContents content={data.lessonPlan.body} />
-<RichText content={data.lessonPlan.body} />
+<TableOfContents headings={documentHeadings(data.page.body)} />
+<RichText content={data.page.body} />
+```
+
+A page written by hand:
+
+```svelte
+<TableOfContents
+  headings={[
+    { level: 2, text: "Before you start", id: "before" },
+    { level: 2, text: "On the day", id: "day" },
+  ]}
+/>
 ```
 
 ## Props
 
-| Prop        | Type                                             | Notes                                                               |
-| ----------- | ------------------------------------------------ | ------------------------------------------------------------------- |
-| `content`   | `RichTextState \| null \| undefined`             | Required. The same field `RichText` draws.                          |
-| `headingId` | `(text: string, heading: HeadingNode) => string` | The same function given to `RichText`. Default: the package's slug. |
-| `label`     | `string`                                         | The landmark's name. Default `"Contents"`.                          |
-| `class`     | `string`                                         | Layout only.                                                        |
-| others      | element attributes                               | Passed to the `<nav>`.                                              |
+| Prop       | Type                | Notes                                      |
+| ---------- | ------------------- | ------------------------------------------ |
+| `headings` | `ContentsHeading[]` | Required. The page's headings, in order.   |
+| `label`    | `string`            | The landmark's name. Default `"Contents"`. |
+| `class`    | `string`            | Layout only.                               |
+| others     | element attributes  | Passed to the `<nav>`.                     |
+
+A `ContentsHeading`, also exported as a type, has a `level` (1–6), its
+`text` and its element's `id`, all required. What `documentHeadings` gives
+fits it.
 
 ## What it shows
 
-A `<nav>` with an ordered list of the document's `h2` headings, each
-followed by a nested list of the `h3` headings after it. Deeper headings
-are left out. An `h3` before any `h2` stands at the top. Headings inside
-blocks' content are counted, as `RichText` counts them.
+A `<nav>` with an ordered list of the `h2` headings, each followed by a
+nested list of the `h3` headings after it. Other levels are left out. An
+`h3` before any `h2` stands at the top.
 
 ## Looks
 

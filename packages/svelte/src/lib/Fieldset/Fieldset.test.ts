@@ -99,6 +99,52 @@ describe("Fieldset", () => {
       .toHaveStyle({ color: role("foreground-soft", "light") });
   });
 
+  // Stacked by default; inline, side by side while they fit and wrapping
+  // when they don't, each still a 44px target.
+  test("stacks its options, or lays them in a row that wraps when inline", async () => {
+    const stacked = await renderIn("light", Options, { options: "radio" });
+    const [g1, t1] = ["Ground", "Tower"].map((name) =>
+      stacked.getByRole("radio", { name }).element().getBoundingClientRect(),
+    );
+    expect(t1.top).toBeGreaterThan(g1.bottom - 1);
+
+    const inline = await renderIn("light", Options, {
+      options: "radio",
+      inline: true,
+    });
+    inline.container.style.width = "600px";
+    const [ground, tower] = ["Ground", "Tower"].map((name) =>
+      inline.getByRole("radio", { name }).element().closest("label")!,
+    );
+    expect(tower.getBoundingClientRect().top).toBe(
+      ground.getBoundingClientRect().top,
+    );
+    expect(tower.getBoundingClientRect().left).toBeGreaterThan(
+      ground.getBoundingClientRect().right,
+    );
+    for (const label of [ground, tower]) {
+      expect(label.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    }
+
+    // No room for both: the second wraps under the first, not off the edge.
+    inline.container.style.width = "100px";
+    expect(tower.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      ground.getBoundingClientRect().bottom,
+    );
+    expect(inline.container.scrollWidth).toBeLessThanOrEqual(100);
+  });
+
+  test("keeps the group, legend and radios the same when inline", async () => {
+    const screen = await renderIn("light", Options, {
+      options: "radio",
+      inline: true,
+      required: true,
+    });
+    await expect
+      .element(screen.getByRole("group", { name: "Position (required)" }))
+      .toContainElement(screen.getByRole("radio", { name: "Tower" }).element());
+  });
+
   test("adds a caller's class and attributes to its own", async () => {
     const screen = await renderIn("light", Fieldset, {
       legend: "Position",

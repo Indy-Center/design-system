@@ -57,8 +57,10 @@
 
 <!-- The card is the outer box. The Radio's or Checkbox's label fills it,
      padding and all, so a click anywhere on the card picks it, and the
-     card highlights itself while its input is checked. -->
+     card highlights itself while its input is checked. A Fieldset keeps
+     the cards stacked in it apart, by the attribute. -->
 <div
+  data-choice-card
   class={[
     "rounded-lg border border-border not-has-checked:hover:border-input",
     "has-checked:border-primary has-checked:bg-primary/10",
@@ -66,8 +68,6 @@
     // Disabled, the whole card dims, its edge too, and the label inside
     // doesn't dim a second time.
     "has-disabled:opacity-60 [&_label]:has-disabled:opacity-100",
-    // Stacked in a Fieldset, cards keep apart, as training's did.
-    "not-last:mb-3",
     "[&_label]:px-4 [&_label]:py-3",
     className,
   ]}
