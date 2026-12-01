@@ -15,5 +15,11 @@
       <Checkbox label="Events" name="emails" value="events" />
       <Checkbox label="Training" name="emails" value="training" />
     </Fieldset>
+    <Fieldset legend="Was the runway clear?" inline>
+      <Radio label="Yes" name="clear" value="yes" />
+      <Radio label="No" name="clear" value="no" />
+      <Radio label="Not checked" name="clear" value="unknown" />
+      <Radio label="Closed for the season" name="clear" value="closed" />
+    </Fieldset>
   </form>
 </Schemes>

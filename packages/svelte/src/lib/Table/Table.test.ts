@@ -122,6 +122,26 @@ describe("Table", () => {
       .toHaveAttribute("aria-describedby", "note");
   });
 
+  // An entry of two rows: still two rows to a screen reader, the second
+  // marked `data-continues`, but with no line between them.
+  test("draws a continuing row under its entry with no line between", async () => {
+    const screen = await renderIn("light", ControllerTable, { twoRows: true });
+    const rows = screen.getByRole("row").elements();
+    // The header row, the first entry, then the entry's two rows.
+    expect(rows).toHaveLength(4);
+    const [, first, entry, rest] = rows;
+    await expect.element(first).toHaveStyle({ borderTopWidth: "1px" });
+    await expect.element(entry).toHaveStyle({ borderTopWidth: "1px" });
+    await expect.element(rest).toHaveStyle({ borderTopWidth: "0px" });
+    const cell = screen.getByRole("cell", { name: "Relief: Alex Kim" });
+    await expect.element(cell).toHaveStyle({ paddingTop: "0px" });
+    expect(cell.element().closest("tr")).toBe(rest);
+    // It is still the table's row and cell, in order.
+    expect(
+      screen.getByRole("table").element().querySelectorAll("tbody tr"),
+    ).toHaveLength(3);
+  });
+
   // A grid or flex column grows to fit its content's narrowest width; the
   // table mustn't widen a page's column on a phone.
   test("doesn't widen a grid column it sits in", async () => {

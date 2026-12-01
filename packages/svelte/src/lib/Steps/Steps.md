@@ -1,6 +1,6 @@
 ---
 title: Steps
-description: A list of the stages in a process, each marked done, current or to come.
+description: A list of the stages in a process, each marked done, current, to come, not met, skipped, void or a note.
 ---
 
 ## Checklist
@@ -8,10 +8,18 @@ description: A list of the stages in a process, each marked done, current or to 
 - [ ] Use it to show where someone is in a process with named stages: a
       training request, a membership application. For an amount done
       ("40%"), use `ProgressBar`. It shows progress; it isn't navigation,
-      so its steps aren't links.
+      so a step isn't a link. A step may carry one (`link`, under its
+      date) to somewhere that tells more about it.
 - [ ] Give the steps in order, first to last, each with its `state`.
       Usually one step is `current`, the ones before it `done` and the
-      rest `upcoming`, but a step can be done out of order.
+      rest `upcoming`, but a step can be done out of order. The other
+      states: `unmet` (tried and not met), `skipped` (credited without
+      being done), `void` (cancelled) and `note` (a line in the history
+      that isn't a stage).
+- [ ] For the states that need it, give `said` the words a screen reader
+      says after the label ("not passed", "credited", "voided"). They are
+      for readers only, so `unmet` shows no word. Left out, a reader says
+      the state's own name ("unmet", "skipped", "void", "note").
 - [ ] Keep labels short and name what happens: "Rating exam". Put who or
       what next in `detail`, and when in `date`, already formatted.
 - [ ] If the page has no heading for it, give it an `aria-label`:
@@ -29,6 +37,13 @@ description: A list of the stages in a process, each marked done, current or to 
 <Steps
   steps={[
     { label: "Joined the waitlist", state: "done", date: "18 October 2026" },
+    {
+      label: "Written test",
+      state: "unmet",
+      said: "not passed",
+      date: "30 October 2026",
+      link: { href: "/tests/12", text: "See the result" },
+    },
     { label: "Training", state: "current", detail: "Teacher: Jo Bloggs" },
     { label: "Rating exam", state: "upcoming" },
   ]}
@@ -45,12 +60,14 @@ description: A list of the stages in a process, each marked done, current or to 
 
 A `Step`, also exported as a type:
 
-| Field    | Type                                | Notes                          |
-| -------- | ----------------------------------- | ------------------------------ |
-| `label`  | `string`                            | Required. What the step is.    |
-| `state`  | `"done" \| "current" \| "upcoming"` | Required.                      |
-| `detail` | `string \| null`                    | A line under the label.        |
-| `date`   | `string \| null`                    | Shown beside the label, small. |
+| Field    | Type                                                                            | Notes                                                                                                     |
+| -------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `label`  | `string`                                                                        | Required. What the step is.                                                                               |
+| `state`  | `"done" \| "current" \| "upcoming" \| "unmet" \| "skipped" \| "void" \| "note"` | Required.                                                                                                 |
+| `said`   | `string \| null`                                                                | What a reader says after the label, shown to no one. Left out: the state's own name; `upcoming`: nothing. |
+| `detail` | `string \| null`                                                                | A line under the label.                                                                                   |
+| `date`   | `string \| null`                                                                | Shown beside the label, small.                                                                            |
+| `link`   | `{ href: string; text: string } \| null`                                        | A link under the date, in link colour. The step itself isn't a link.                                      |
 
 ## Looks
 
@@ -59,9 +76,14 @@ A `Step`, also exported as a type:
   - done: a ticked circle in `success`
   - current: a ringed dot in `info`
   - upcoming: an empty circle in `muted-foreground`
-- Labels are `text-sm`: done and current in `foreground`, medium weight;
-  upcoming in `muted-foreground`. Detail and date are `text-xs`
-  `muted-foreground`.
+  - unmet: a crossed circle in `warning`
+  - skipped: a circle with a skip mark in `success`
+  - void: a circle with a slash through it in `muted-foreground`
+  - note: a small dot in `muted-foreground`
+- Labels are `text-sm`: done, current, unmet, skipped and note in
+  `foreground`, medium weight; upcoming and void in `muted-foreground`.
+  Detail and date are `text-xs` `muted-foreground`; a link under the date
+  is `text-xs` in the `Link` look, with a 44px target.
 
 ## Accessibility
 
@@ -72,6 +94,11 @@ A `Step`, also exported as a type:
   followed by "(current step)" for readers only. Not every reader says
   `aria-current` on a list item, so the words make sure it's heard; a
   reader that does may say it twice.
-- A done step's label is followed by "(done)" for readers only. Upcoming
-  steps say nothing extra.
+- A done step's label is followed by "(done)" for readers only, and the
+  other states by their `said` in brackets, or their own name: "(unmet)",
+  "(skipped)", "(void)", "(note)". Upcoming steps say nothing extra. The
+  words are never shown, so a state isn't told by colour or by a word on
+  screen; each has its own shape.
+- A step's link is an ordinary link after the date: Tab reaches it, and
+  it's named by its text.
 - The icons and the joining line are hidden from readers.

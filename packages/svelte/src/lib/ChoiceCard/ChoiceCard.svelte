@@ -66,8 +66,10 @@
     // Disabled, the whole card dims, its edge too, and the label inside
     // doesn't dim a second time.
     "has-disabled:opacity-60 [&_label]:has-disabled:opacity-100",
-    // Stacked in a Fieldset, cards keep apart, as training's did.
-    "not-last:mb-3",
+    // Stacked in a Fieldset, cards keep apart, as training's did. :where()
+    // keeps the rule's weight to the class alone, so a caller's
+    // `not-last:mb-0` (in a grid) wins whatever order the CSS is in.
+    "[&:where(:not(:last-child))]:mb-3",
     "[&_label]:px-4 [&_label]:py-3",
     className,
   ]}

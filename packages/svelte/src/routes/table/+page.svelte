@@ -48,6 +48,40 @@
       </tbody>
     </Table>
 
+    <Table>
+      {#snippet caption()}Hangar bookings (two rows to an entry){/snippet}
+      <thead>
+        <tr>
+          <Th scope="col">Aircraft</Th>
+          <Th scope="col">Day</Th>
+          <Th scope="col">Pilot</Th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <Th scope="row">N123AB</Th>
+          <td>Saturday</td>
+          <td>Jane Doe</td>
+        </tr>
+        <tr data-continues>
+          <td colspan="3">Needs fuel before 9:00.</td>
+        </tr>
+        <tr>
+          <Th scope="row">N456CD</Th>
+          <td>Sunday</td>
+          <td>Sam Lee</td>
+        </tr>
+        <tr>
+          <Th scope="row">N789EF</Th>
+          <td>Sunday</td>
+          <td>Alex Kim</td>
+        </tr>
+        <tr data-continues>
+          <td colspan="3">Wet runway: no touch-and-go.</td>
+        </tr>
+      </tbody>
+    </Table>
+
     <Table hideCaption>
       {#snippet caption()}Waitlist by course (caption hidden){/snippet}
       <thead>

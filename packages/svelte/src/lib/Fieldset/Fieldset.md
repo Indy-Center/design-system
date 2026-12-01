@@ -13,6 +13,9 @@ description: A group of radios or checkboxes with a legend, hint and error, wire
       "(required)" in words, and makes each `Radio` in it required, so
       the browser won't send the form with none chosen. Checkboxes stay
       optional: `required` on a box would make every box compulsory.
+- [ ] Stack the options by default. Set `inline` for a few short ones
+      (Yes / No, Present / Absent): they sit in a row and wrap onto the
+      next line when there is no room. Not for cards or long labels.
 - [ ] Put help in `hint`, and a validation message in `error` saying how
       to fix it ("Choose a position"). Leave `error` unset when the choice
       is fine.
@@ -48,6 +51,7 @@ description: A group of radios or checkboxes with a legend, hint and error, wire
 | `hint`     | `string`                | Shown under the options, and read as the group's description.                                          |
 | `error`    | `string`                | Shown under the hint, read after it, and marks each `Checkbox` in it invalid.                          |
 | `required` | `boolean`               | Writes "(required)" by the legend, read as part of the group's name, and makes each `Radio` required.  |
+| `inline`   | `boolean`               | Lays the options in a row that wraps when there is no room, instead of stacking them.                  |
 | `children` | `Snippet`               | The options: `Radio`s or `Checkbox`es.                                                                 |
 | `class`    | `string`                | Added to the `<fieldset>` after its own classes. Layout only.                                          |
 | others     | `<fieldset>` attributes | Passed to the `<fieldset>`: `disabled` (which disables every option), `aria-describedby` and the rest. |
@@ -56,7 +60,9 @@ description: A group of radios or checkboxes with a legend, hint and error, wire
 
 - Legend: small, medium weight, `foreground-soft`, like `Field`'s label;
   "(required)" in `muted-foreground`.
-- The options stack under it, each a 44px row.
+- The options stack under it, each a 44px row. With `inline` they sit
+  side by side, 24px apart, still 44px tall, and wrap to the next line
+  when there is no room.
 - Hint: small, `muted-foreground`. Error: small, `destructive`, with an
   alert icon so it isn't colour alone.
 - No border, fill or margin of its own: space it with the form's own

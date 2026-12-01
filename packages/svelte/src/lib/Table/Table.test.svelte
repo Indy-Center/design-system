@@ -6,10 +6,13 @@
   import Table from "./Table.svelte";
   import Th from "./Th.svelte";
 
-  let props: Omit<
-    ComponentProps<typeof Table>,
-    "caption" | "children"
-  > = $props();
+  let {
+    twoRows = false,
+    ...props
+  }: Omit<ComponentProps<typeof Table>, "caption" | "children"> & {
+    /** Adds an entry of two rows: the second carries on the first. */
+    twoRows?: boolean;
+  } = $props();
 </script>
 
 <Table {...props}>
@@ -27,5 +30,15 @@
       <td>128.225</td>
       <td><Link href="/roster/1234567">Jane Doe</Link></td>
     </tr>
+    {#if twoRows}
+      <tr>
+        <Th scope="row">IND_APP</Th>
+        <td>119.050</td>
+        <td>Sam Lee</td>
+      </tr>
+      <tr data-continues>
+        <td colspan="3">Relief: Alex Kim</td>
+      </tr>
+    {/if}
   </tbody>
 </Table>
