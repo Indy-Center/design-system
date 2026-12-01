@@ -5,13 +5,14 @@ description: Time gone against a planned time, as a bar or words, with a badge o
 
 ## Checklist
 
-- [ ] Use it for time that is running now against a plan: a lesson, a
-      session, a briefing. For progress through work, use `ProgressBar`;
-      to show a clock time, use `Time`.
+- [ ] Use it for time that is running now against a plan: a briefing, an
+      event, a session. For progress through work, use
+      [`ProgressBar`](../ProgressBar/ProgressBar.md); to show a clock
+      time, use [`Time`](../Time/Time.md).
 - [ ] Give it `started`, when it began, and `planned`, the planned length
       in minutes. Leave `planned` out when there is no plan: it then shows
       the time gone alone.
-- [ ] Set `label` to what is being timed when it isn't "Lesson time".
+- [ ] Set `label` to what is being timed: "Briefing".
 - [ ] It has no pause: it always counts from `started`. Keep the start
       time yourself if the work can be paused.
 - [ ] Don't colour or resize it with classes. `class` is for layout only.
@@ -25,19 +26,19 @@ description: Time gone against a planned time, as a bar or words, with a badge o
   const started = new Date(Date.now() - 42 * 60_000);
 </script>
 
-<Timer {started} planned={90} />
-<Timer {started} />
+<Timer label="Briefing" {started} planned={90} />
+<Timer label="Briefing" {started} />
 ```
 
 ## Props
 
-| Prop      | Type                       | Notes                                                                   |
-| --------- | -------------------------- | ----------------------------------------------------------------------- |
-| `started` | `Date \| string \| number` | Required. When it began: a `Date`, an ISO string or milliseconds.       |
-| `planned` | `number`                   | The planned length in minutes. Without it, only the time gone is shown. |
-| `label`   | `string`                   | What is timed, read out with the time. "Lesson time" by default.        |
-| `class`   | `string`                   | Added after Timer's own classes. Layout only.                           |
-| others    | `<div>` attributes         | Passed to the outer `<div>`.                                            |
+| Prop      | Type                       | Notes                                                                           |
+| --------- | -------------------------- | ------------------------------------------------------------------------------- |
+| `started` | `Date \| string \| number` | Required. When it began: a `Date`, an ISO string or milliseconds.               |
+| `label`   | `string`                   | Required. What is timed, shown with the bar and read out with the time.         |
+| `planned` | `number`                   | The planned length in minutes, over 0. Without it, only the time gone is shown. |
+| `class`   | `string`                   | Added after Timer's own classes. Layout only.                                   |
+| others    | `<div>` attributes         | Passed to the outer `<div>`.                                                    |
 
 ## What it shows
 
@@ -47,7 +48,10 @@ description: Time gone against a planned time, as a bar or words, with a badge o
 - At the planned time the bar is full and a badge says "At planned time".
   Past it, the badge says how far over: "Over by 0:12". The badge shows in
   both widths, and the bar stays full.
-- With no planned time: the time gone, with no bar and no badge.
+- In a narrow column on a wide screen, the badge goes above the bar.
+- With no planned time, or one that isn't over 0: the time gone, with no
+  bar and no badge.
+- A `started` that isn't a date shows nothing, with a warning in dev.
 - It counts whole minutes since `started`, never ahead of them, and
   redraws as each clock minute turns, so what it shows can be up to a
   minute behind. It started in the past? It counts from then.

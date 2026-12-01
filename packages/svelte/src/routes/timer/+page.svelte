@@ -23,7 +23,7 @@
     {#each cases as { name, started, planned } (name)}
       <div>
         <p class="mb-1 text-sm text-muted-foreground">{name}</p>
-        <Timer {started} {planned} />
+        <Timer label="Briefing" {started} {planned} />
       </div>
     {/each}
   </div>

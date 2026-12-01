@@ -1,4 +1,4 @@
-import { tick } from "svelte";
+import { tick, type ComponentProps } from "svelte";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { NOW, pinClockInIndianapolis } from "../../../test/clock.ts";
@@ -11,13 +11,17 @@ afterEach(() => page.viewport(414, 896));
 
 const ago = (minutes: number) => new Date(NOW.getTime() - minutes * 60_000);
 
+type Props = ComponentProps<typeof Timer>;
+const draw = (props: Omit<Props, "label"> & Partial<Pick<Props, "label">>) =>
+  renderIn("light", Timer, { label: "Lesson time", ...props });
+
 // The words for each case are timerState's (timer.node.test.ts); here, what
 // the component draws and says. A wide screen draws the bar, a phone the
 // words.
 describe("Timer on a wide screen", () => {
   test("before the planned time: a progress bar saying the time gone, and no badge", async () => {
     await page.viewport(1280, 800);
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(42),
       planned: 90,
     });
@@ -31,7 +35,7 @@ describe("Timer on a wide screen", () => {
 
   test("at the planned time: a badge with its words, and the bar full", async () => {
     await page.viewport(1280, 800);
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(90),
       planned: 90,
     });
@@ -45,7 +49,7 @@ describe("Timer on a wide screen", () => {
 
   test("past the planned time: says how far over, and the bar stays full", async () => {
     await page.viewport(1280, 800);
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(102),
       planned: 90,
     });
@@ -57,7 +61,7 @@ describe("Timer on a wide screen", () => {
 
   test("started in the past: counts from then", async () => {
     await page.viewport(1280, 800);
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(125).toISOString(),
       planned: 180,
     });
@@ -68,7 +72,7 @@ describe("Timer on a wide screen", () => {
 
   test("a label names what is timed", async () => {
     await page.viewport(1280, 800);
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(5),
       planned: 10,
       label: "Briefing",
@@ -80,7 +84,7 @@ describe("Timer on a wide screen", () => {
 
   test("with no planned time: the time gone alone, no bar and no badge", async () => {
     await page.viewport(1280, 800);
-    const screen = await renderIn("light", Timer, { started: ago(42) });
+    const screen = await draw({ started: ago(42) });
     await expect.element(screen.getByText("0:42")).toBeVisible();
     expect(screen.container.querySelector("progress")).toBeNull();
     expect(screen.container.textContent).not.toContain("Over by");
@@ -90,7 +94,7 @@ describe("Timer on a wide screen", () => {
 describe("Timer on a phone", () => {
   test("draws the words alone, with the label for readers, and the badge when over", async () => {
     await page.viewport(390, 844);
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(102),
       planned: 90,
     });
@@ -110,7 +114,7 @@ describe("Timer on a phone", () => {
 
 describe("Timer's announcement", () => {
   test("is empty before the planned time", async () => {
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(42),
       planned: 90,
     });
@@ -120,7 +124,7 @@ describe("Timer's announcement", () => {
   });
 
   test("says the planned time is reached, and not the badge's words that change each minute", async () => {
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(102),
       planned: 90,
     });
@@ -130,7 +134,7 @@ describe("Timer's announcement", () => {
   });
 
   test("says it at exactly the planned time, and not a half minute before", async () => {
-    const at = await renderIn("light", Timer, {
+    const at = await draw({
       started: ago(90),
       planned: 90,
     });
@@ -140,7 +144,7 @@ describe("Timer's announcement", () => {
     at.unmount();
     // Half a minute short: 89 whole minutes so far, though the clock's
     // minute has turned 90 times.
-    const short = await renderIn("light", Timer, {
+    const short = await draw({
       started: new Date(ago(90).getTime() + 30_000),
       planned: 90,
     });
@@ -151,11 +155,11 @@ describe("Timer's announcement", () => {
   });
 
   test("says the same words at the planned time as at any later one, so a later minute adds nothing", async () => {
-    const at = await renderIn("light", Timer, {
+    const at = await draw({
       started: ago(90),
       planned: 90,
     });
-    const later = await renderIn("light", Timer, {
+    const later = await draw({
       started: ago(95),
       planned: 90,
     });
@@ -166,7 +170,7 @@ describe("Timer's announcement", () => {
   });
 
   test("says nothing with no planned time", async () => {
-    const screen = await renderIn("light", Timer, { started: ago(500) });
+    const screen = await draw({ started: ago(500) });
     const status = screen.getByRole("status");
     await expect.element(status).toBeInTheDocument();
     expect(status.element().textContent).toBe("");
@@ -184,7 +188,7 @@ describe("Timer as the minutes pass", () => {
       await tick();
     };
     // 88.5 minutes gone, of 90.
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: new Date(NOW.getTime() - 88.5 * 60_000),
       planned: 90,
     });
@@ -228,8 +232,47 @@ describe("Timer as the minutes pass", () => {
 });
 
 describe("Timer", () => {
+  test("a start that isn't a date shows nothing, and doesn't break the page", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const screen = await draw({ started: "not a date", planned: 90 });
+    const status = screen.getByRole("status");
+    await expect.element(status).toBeInTheDocument();
+    expect(status.element().parentElement!.textContent!.trim()).toBe("");
+    expect(screen.container.querySelector("progress")).toBeNull();
+    expect(warn).toHaveBeenCalledWith(
+      "Timer: started is not a date:",
+      "not a date",
+    );
+    warn.mockRestore();
+  });
+
+  test("a planned time of 0 is no plan: the words alone", async () => {
+    await page.viewport(1280, 800);
+    const screen = await draw({ started: ago(3), planned: 0 });
+    await expect.element(screen.getByText("0:03")).toBeVisible();
+    expect(screen.container.querySelector("progress")).toBeNull();
+  });
+
+  test("in a narrow column on a wide screen, the badge goes above the bar, on one line", async () => {
+    await page.viewport(1280, 800);
+    const screen = await draw({
+      started: ago(90),
+      planned: 90,
+      style: "width: 240px",
+      id: "narrow",
+    });
+    const badge = screen.getByText("At planned time").element();
+    const bar = screen.getByRole("progressbar").element();
+    const box = screen.container.querySelector<HTMLElement>("#narrow")!;
+    expect(bar.getBoundingClientRect().top).toBeGreaterThan(
+      badge.getBoundingClientRect().bottom,
+    );
+    expect(badge.getBoundingClientRect().height).toBeLessThan(30);
+    expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth);
+  });
+
   test("adds a caller's class and attributes to its own", async () => {
-    const screen = await renderIn("light", Timer, {
+    const screen = await draw({
       started: ago(5),
       planned: 10,
       class: "ml-4",
@@ -241,7 +284,7 @@ describe("Timer", () => {
 
   test("the time gone is foreground-soft", async () => {
     await page.viewport(1280, 800);
-    const screen = await renderIn("light", Timer, { started: ago(42) });
+    const screen = await draw({ started: ago(42) });
     await expect
       .element(screen.getByText("0:42"))
       .toHaveStyle({ color: role("foreground-soft", "light") });
