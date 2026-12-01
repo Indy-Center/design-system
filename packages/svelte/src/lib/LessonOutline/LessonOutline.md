@@ -93,8 +93,9 @@ must be relative or use `http:`, `https:`, `mailto:` or `tel:`; any other
 The server draws the outline from `ticked` as it stands: an item that
 isn't ticked is drawn with everything under it, and a ticked top-level
 item is drawn folded, with its "Details" button, so the page reads
-without scripts. The "Details" button is a native `<details>`; folding
-an item when it is ticked is the browser's own.
+without scripts. The "Details" button is a native `<details>`, so a
+folded item opens without script. Ticking, and the fold that follows a
+tick, need the page's script.
 
 ## Looks
 
