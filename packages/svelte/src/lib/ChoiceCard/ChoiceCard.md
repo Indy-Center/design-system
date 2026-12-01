@@ -85,8 +85,10 @@ description: A radio or checkbox drawn as a card, with room under its label to s
 - At least 44px tall, and all of it, padding included, picks the option.
   Disabled, the whole card dims.
 - Stacked, each card but the last keeps a 12px gap below it, so cards in
-  a `Fieldset` don't touch. Laying them out in a grid instead, pass
-  `class="not-last:mb-0"` and space them with the grid's `gap`.
+  a `Fieldset` don't touch. Laying them out in a grid instead (a
+  `<div class="grid gap-3 sm:grid-cols-2">` round the cards inside the
+  `Fieldset`), pass `class="not-last:mb-0"` on each card and space them
+  with the grid's `gap`; the card's own gap gives way to it.
 
 ## Accessibility
 

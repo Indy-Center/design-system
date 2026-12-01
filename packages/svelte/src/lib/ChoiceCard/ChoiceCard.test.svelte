@@ -7,6 +7,8 @@
   type Props = {
     /** Which group to show. */
     type: "radio" | "checkbox";
+    /** Lays the radio cards in a grid with a gap of 8px, the cards passing `not-last:mb-0`. */
+    grid?: boolean;
     /** The chosen certification, bindable. */
     group?: string;
     /** Whether the events card is ticked, bindable. */
@@ -15,12 +17,42 @@
 
   let {
     type,
+    grid = false,
     group = $bindable(),
     events = $bindable(false),
   }: Props = $props();
 </script>
 
-{#if type === "radio"}
+{#if grid}
+  <Fieldset legend="Certification">
+    <div class="grid gap-2">
+      <ChoiceCard
+        type="radio"
+        label="Tower"
+        name="cert"
+        value="twr"
+        class="not-last:mb-0"
+        bind:group
+      />
+      <ChoiceCard
+        type="radio"
+        label="Approach"
+        name="cert"
+        value="app"
+        class="not-last:mb-0"
+        bind:group
+      />
+      <ChoiceCard
+        type="radio"
+        label="Center"
+        name="cert"
+        value="ctr"
+        class="not-last:mb-0"
+        bind:group
+      />
+    </div>
+  </Fieldset>
+{:else if type === "radio"}
   <Fieldset legend="Certification">
     <ChoiceCard type="radio" label="Tower" name="cert" value="twr" bind:group>
       Local control at a towered field
