@@ -279,7 +279,10 @@ describe("Steps", () => {
     ]);
   });
 
-  test("lines up the date and link under the label when they wrap below it", async () => {
+  test.each([
+    ["beside the label", 600],
+    ["wrapped below it", 220],
+  ])("keeps every date and link at the right edge, %s", async (_, width) => {
     const screen = await renderIn("light", Steps, {
       steps: [
         {
@@ -288,18 +291,26 @@ describe("Steps", () => {
           date: "3 March 2026",
           link: { href: "/a", text: "Read the application" },
         },
+        {
+          label: "Safety quiz, the second time",
+          state: "done",
+          date: "17 March 2026",
+        },
       ],
-      style: "width: 220px",
+      style: `width: ${width}px`,
     });
     const box = (text: string | RegExp) =>
       screen.getByText(text).first().element().getBoundingClientRect();
-    const label = box(/^Application received/);
-    const date = box("3 March 2026");
-    expect(date.top).toBeGreaterThanOrEqual(label.bottom - 1);
-    expect(Math.abs(date.left - label.left)).toBeLessThan(1);
-    expect(
-      Math.abs(box("Read the application").left - label.left),
-    ).toBeLessThan(1);
+    const edge = screen.getByRole("list").element().getBoundingClientRect();
+    for (const text of [
+      "3 March 2026",
+      "Read the application",
+      "17 March 2026",
+    ])
+      expect(Math.abs(box(text).right - edge.right)).toBeLessThan(1);
+    const wrapped =
+      box("3 March 2026").top >= box(/^Application received/).bottom - 1;
+    expect(wrapped).toBe(width === 220);
   });
 
   test("shows a link with no date, and takes a null link", async () => {

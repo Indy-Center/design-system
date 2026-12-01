@@ -135,9 +135,9 @@
             {/if}
           </span>
           {#if step.date || step.link}
-            <!-- Both start at one edge, so they line up under the label when
-                 they wrap below it. -->
-            <span class="flex flex-col items-start text-xs">
+            <!-- At the right edge, when they wrap below the label too, so
+                 every step's date and link line up. -->
+            <span class="ml-auto flex flex-col items-end text-right text-xs">
               {#if step.date}
                 <span class="text-muted-foreground"
                   >{@render words(step.date)}</span
@@ -146,7 +146,7 @@
               {#if step.link}
                 <Link
                   href={step.link.href}
-                  class="inline-flex min-h-11 min-w-11 items-center"
+                  class="inline-flex min-h-11 min-w-11 items-center justify-end"
                   >{step.link.text}</Link
                 >
               {/if}

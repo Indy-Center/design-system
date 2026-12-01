@@ -69,7 +69,7 @@ A `Step`, also exported as a type:
 | `state`  | `"done" \| "current" \| "upcoming" \| "unmet" \| "skipped" \| "cancelled" \| "note"` | Required.                                                                                                 |
 | `said`   | `string \| null`                                                                     | What a reader says after the label, shown to no one. Left out: the state's own name; `upcoming`: nothing. |
 | `detail` | `string \| Snippet \| null`                                                          | A line under the label.                                                                                   |
-| `date`   | `string \| Snippet \| null`                                                          | Shown beside the label, small; under it where there is no room.                                           |
+| `date`   | `string \| Snippet \| null`                                                          | Shown at the right, small; under the label where there is no room beside it.                              |
 | `link`   | `{ href: string; text: string } \| null`                                             | A link under the date, in link colour. The step itself isn't a link.                                      |
 
 ## Looks
