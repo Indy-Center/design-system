@@ -48,7 +48,10 @@ description: Time gone against a planned time, as a bar or words, with a badge o
 - At the planned time the bar is full and a badge says "At planned time".
   Past it, the badge says how far over: "Over by 0:12". The badge shows in
   both widths, and the bar stays full.
-- In a narrow column on a wide screen, the badge goes above the bar.
+- The badge comes after the time, or below it where there is no room, and
+  is as wide for each of its words. So a timer at the left stays still as
+  the badge appears and changes. One aligned to the right moves once, when
+  the badge appears.
 - With no planned time, or one that isn't over 0: the time gone, with no
   bar and no badge.
 - A `started` that isn't a date shows nothing, with a warning in dev.

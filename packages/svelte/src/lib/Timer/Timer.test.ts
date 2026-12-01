@@ -253,7 +253,40 @@ describe("Timer", () => {
     expect(screen.container.querySelector("progress")).toBeNull();
   });
 
-  test("in a narrow column on a wide screen, the badge goes above the bar, on one line", async () => {
+  test.each([
+    ["a bar, on a wide screen", 1280, "progress"],
+    ["words, on a phone", 390, "span"],
+  ])(
+    "as %s, stays still as the badge appears and its words change",
+    async (_, width, selector) => {
+      await page.viewport(width, 800);
+      const at = async (minutes: number) => {
+        const screen = await draw({ started: ago(minutes), planned: 90 });
+        const box = screen.container
+          .querySelector(selector)!
+          .getBoundingClientRect();
+        const badge = [...screen.container.querySelectorAll("span")].find((e) =>
+          /^(At planned|Over by)/.test(e.textContent!.trim()),
+        );
+        const badgeWidth = badge?.getBoundingClientRect().width;
+        screen.unmount();
+        return { left: box.left, top: box.top, badgeWidth };
+      };
+      const before = await at(42);
+      const reached = await at(90);
+      const over = await at(102);
+      const longOver = await at(90 + 12 * 60);
+      expect(before.badgeWidth).toBeUndefined();
+      expect(reached.badgeWidth).toBeGreaterThan(0);
+      for (const later of [reached, over, longOver]) {
+        expect(later.left).toBe(before.left);
+        expect(later.top).toBe(before.top);
+        expect(later.badgeWidth).toBe(reached.badgeWidth);
+      }
+    },
+  );
+
+  test("in a narrow column on a wide screen, the badge goes below the bar, on one line", async () => {
     await page.viewport(1280, 800);
     const screen = await draw({
       started: ago(90),
@@ -264,8 +297,8 @@ describe("Timer", () => {
     const badge = screen.getByText("At planned time").element();
     const bar = screen.getByRole("progressbar").element();
     const box = screen.container.querySelector<HTMLElement>("#narrow")!;
-    expect(bar.getBoundingClientRect().top).toBeGreaterThan(
-      badge.getBoundingClientRect().bottom,
+    expect(badge.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      bar.getBoundingClientRect().bottom,
     );
     expect(badge.getBoundingClientRect().height).toBeLessThan(30);
     expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth);

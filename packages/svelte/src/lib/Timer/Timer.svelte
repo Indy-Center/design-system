@@ -31,16 +31,15 @@
   const reached = $derived(view?.badge !== undefined);
 </script>
 
-<!-- It wraps: in a narrow column the badge goes above the bar. -->
+<!-- The badge comes last, and goes below the bar in a narrow column, so the
+     time doesn't move when the badge appears or its words change. -->
 <div
   {...rest}
-  class={["flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-4", className]}
+  class={[
+    "flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-4",
+    className,
+  ]}
 >
-  {#if view?.badge}
-    <Badge size="sm" variant="yellow" class="whitespace-nowrap"
-      >{view.badge}</Badge
-    >
-  {/if}
   {#if view}
     <!-- Words alone on a phone, and wherever there is no planned time to fill
          a bar. -->
@@ -59,6 +58,14 @@
       valueText={view.text}
       class="w-56 max-w-full max-sm:hidden"
     />
+  {/if}
+  {#if view?.badge}
+    <!-- As wide for each of its words, so nothing after it moves either. -->
+    <Badge
+      size="sm"
+      variant="yellow"
+      class="min-w-28 justify-center whitespace-nowrap">{view.badge}</Badge
+    >
   {/if}
   <span role="status" class="sr-only"
     >{reached ? "Planned time reached" : ""}</span
