@@ -35,6 +35,29 @@ const items: OutlineItem[] = [
 const summary = () => page.elementLocator(document.querySelector("summary")!);
 
 describe("LessonOutline", () => {
+  test.each([
+    ["with ticks", { ticked: {} }],
+    ["without ticks", {}],
+  ])(
+    "a top-level number sits level with its title on an open item with a long body, %s",
+    async (_, more) => {
+      const screen = await renderIn("light", LessonOutline, {
+        items: [
+          { id: "long", title: "Long one", body: "A line.\n".repeat(30) },
+          { id: "next", title: "Next one" },
+        ],
+        ...more,
+      });
+      const number = screen.getByText("1", { exact: true }).element();
+      const title = screen.getByText("Long one").element();
+      const center = (el: Element) => {
+        const { top, height } = el.getBoundingClientRect();
+        return top + height / 2;
+      };
+      expect(Math.abs(center(number) - center(title))).toBeLessThan(12);
+    },
+  );
+
   test("draws three levels, numbering the top one", async () => {
     const screen = await renderIn("light", LessonOutline, { items });
     for (const text of [

@@ -11,9 +11,9 @@
 </Schemes>
 
 <p class={[caption, "mt-8"]}>Numbered, read-only, with no teacher notes</p>
-<div class="text-foreground-soft">
+<Schemes>
   <Specimen notes={false} />
-</div>
+</Schemes>
 
 <p class={[caption, "mt-8"]}>Titles only, with ticks</p>
 <Schemes>

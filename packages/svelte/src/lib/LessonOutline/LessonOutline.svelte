@@ -108,6 +108,7 @@
         <span
           class={[
             numberClass,
+            "self-start",
             tickable ? "flex min-h-11 items-center justify-end" : "py-3",
           ]}>{index + 1}</span
         >
