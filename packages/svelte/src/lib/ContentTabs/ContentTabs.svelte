@@ -19,6 +19,7 @@
 <script lang="ts">
   import { untrack } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
+  import { tabClasses, tabRowClasses } from "../tabClasses/tabClasses.js";
 
   type Props = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
     /** What the tabs switch between, for screen readers: "Event". */
@@ -156,7 +157,8 @@
     aria-label={label}
     style:top={typeof stickyTop === "number" ? `${stickyTop}px` : stickyTop}
     class={[
-      "flex [contain:inline-size] overflow-x-auto border-b border-border px-1",
+      tabRowClasses,
+      "[contain:inline-size]",
       stickyTop !== undefined && "sticky z-20 bg-background",
     ]}
   >
@@ -171,14 +173,7 @@
         tabindex={isShown ? 0 : -1}
         onclick={() => (selected = item.id)}
         onkeydown={(event) => onkeydown(event, i)}
-        class={[
-          "inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap",
-          isShown
-            ? "border-link font-semibold text-foreground"
-            : "border-transparent text-muted-foreground hover:text-foreground",
-          // Inset, so the scrolling row doesn't clip it.
-          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-        ]}
+        class={[tabClasses(isShown), "shrink-0 cursor-pointer gap-2"]}
       >
         {item.label}
         {#if item.count !== undefined}

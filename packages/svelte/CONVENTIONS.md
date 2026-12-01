@@ -50,7 +50,8 @@ src/routes/name/+page.svelte its playground page (lower-case folder)
 - Parts that several components share, and that aren't exported, get a
   folder of their own with no doc page: `formControl` (the controls'
   classes), `buttonClasses` (Button's variants, which DropdownMenu's arrow
-  shares), `CloseButton` (Alert's and Toast's close button), `IconTile`
+  shares), `tabClasses` (a tab's look, for Tabs and ContentTabs),
+  `CloseButton` (Alert's and Toast's close button), `IconTile`
   (the tinted icon tile of ErrorPage, EmptyState and StatCard),
   `AbbrTooltip` (a code in an `<abbr>` with its long name hidden for
   screen readers and in a Tooltip, for Rating, Credential, FlightCategory
