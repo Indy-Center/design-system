@@ -51,6 +51,37 @@ describe("DescriptionList", () => {
     });
   });
 
+  // terms="fit": the term column is as wide as "Endorsements", the
+  // longest, and every value starts on one line just after it.
+  test('with terms="fit", sets values just past the longest term, all on one line', async () => {
+    const screen = await renderIn("light", MemberDetails, { terms: "fit" });
+    screen.container.style.width = "800px";
+    const longest = screen.getByText("Endorsements").element();
+    const lefts = ["1234567", "Controller (C1)", "IND Tier 1", "SDF Tower"].map(
+      (text) => screen.getByText(text).element().getBoundingClientRect().left,
+    );
+    expect(new Set(lefts).size).toBe(1);
+    const gap = lefts[0] - longest.getBoundingClientRect().right;
+    expect(gap).toBeGreaterThanOrEqual(16);
+    expect(gap).toBeLessThan(17);
+    // Each row still has its line beneath it.
+    await expect
+      .element(screen.getByText("CID").element().parentElement!)
+      .toHaveStyle({ borderBottomStyle: "solid" });
+  });
+
+  test('with terms="fit", still stacks each term over its value when narrow', async () => {
+    const screen = await renderIn("light", MemberDetails, { terms: "fit" });
+    screen.container.style.width = "360px";
+    const term = screen.getByText("Endorsements").element();
+    const value = screen.getByText("IND Tier 1").element();
+    expect(layout(term, value)).toEqual({
+      stacked: true,
+      sideBySide: false,
+      leftAligned: true,
+    });
+  });
+
   test("lines a row's second value up under its first when wide", async () => {
     const screen = await renderIn("light", MemberDetails, {});
     screen.container.style.width = "800px";
