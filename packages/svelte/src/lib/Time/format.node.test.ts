@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   dailyText,
+  dateText,
   timeText,
   type TimeShown,
   type TimeZoneShown,
@@ -17,17 +18,26 @@ type Case = {
   zone?: TimeZoneShown;
   /** The member's zone; null for one not known yet (on the server). */
   member?: string | null;
+  /** Now, if not `NOW`. */
+  now?: string;
 };
 
 /** `timeText`'s pieces as one line, as `Time` draws them. */
-function text({ value, end, show = "time", zone = "local", member }: Case) {
+function text({
+  value,
+  end,
+  show = "time",
+  zone = "local",
+  member,
+  now,
+}: Case) {
   return timeText({
     start: new Date(value),
     end: end === undefined ? undefined : new Date(end),
     show,
     zone,
     memberZone: member === null ? undefined : (member ?? INDY),
-    now: () => NOW,
+    now: () => (now ? new Date(now) : NOW),
   })
     .map((piece) => piece.text)
     .join("");
@@ -115,9 +125,31 @@ describe("timeText", () => {
       "7:00 PM EDT–2:00 AM EST",
     ],
     [
-      "a range in Zulu takes its days from Zulu",
+      "a range in Zulu takes its days from Zulu, writing out a date that isn't the member's",
       { ...event, zone: "zulu" },
-      "Today, 2300Z–Tomorrow, 0200Z",
+      "Today, 2300Z–Wed 21 Oct, 0200Z",
+    ],
+    // 10:13 PM EST on 1 Dec is 0313Z on 2 Dec: both are "today" in their
+    // own zone, but not the same day.
+    [
+      "Zulu writes out its date when it isn't the member's, even if it is Zulu's today",
+      {
+        value: "2026-12-02T03:13:00Z",
+        show: "datetime",
+        zone: "zulu",
+        member: "America/New_York",
+        now: "2026-12-02T03:13:00Z",
+      },
+      "Wed 2 Dec, 0313Z",
+    ],
+    [
+      "Zulu keeps Today when its date is the member's",
+      {
+        value: "2026-10-20T17:00:00Z",
+        show: "datetime",
+        zone: "zulu",
+      },
+      "Today, 1700Z",
     ],
     [
       "a range gone by puts the day before the month",
@@ -211,6 +243,70 @@ describe("timeText", () => {
         end: new Date("later"),
       }).map((p) => p.text),
     ).toEqual(["7:00 PM EDT"]);
+  });
+});
+
+describe("dateText", () => {
+  // NOW is Tue 20 Oct 2026, 5:00 PM in Indianapolis.
+  test.each<[string, string, string | undefined, string[]]>([
+    ["a day this year, no year", "2026-09-28", undefined, ["Mon 28 Sep"]],
+    [
+      "a day another year, with it",
+      "2027-03-04",
+      undefined,
+      ["Thu 4 Mar 2027"],
+    ],
+    ["a range", "2026-09-28", "2026-10-02", ["Mon 28 Sep", "–", "Fri 2 Oct"]],
+    ["not a date", "2026-02-30", undefined, []],
+    // 0000Z on the 28th is 8:00 PM on the 27th in Indianapolis.
+    [
+      "an instant: the member's day",
+      "2026-09-28T00:00:00Z",
+      undefined,
+      ["Sun 27 Sep"],
+    ],
+    ["a day-shaped string that isn't a day", "2026-13-01", undefined, []],
+    ["not a date at all", "soon", undefined, []],
+    ["blank", "", undefined, []],
+    ["a bad end, left off", "2026-09-28", "soon", ["Mon 28 Sep"]],
+  ])("%s", (_name, value, end, texts) => {
+    expect(dateText(value, end, NOW, INDY).map((p) => p.text)).toEqual(texts);
+  });
+
+  // A day is the same in every zone: no shift to the day before in the
+  // Americas, nor the day after east of UTC.
+  test.each(["America/Los_Angeles", "Pacific/Auckland", undefined])(
+    "the day itself in %s",
+    (zone) => {
+      expect(dateText("2026-09-28", undefined, NOW, zone)[0].text).toBe(
+        "Mon 28 Sep",
+      );
+    },
+  );
+
+  test("gives each day its datetime as the day", () => {
+    expect(
+      dateText("2026-09-28", "2026-10-02", NOW).map((p) => p.datetime),
+    ).toEqual(["2026-09-28", undefined, "2026-10-02"]);
+  });
+
+  // When a teacher left, 0312Z on 14 Aug: the 13th in Indianapolis, the
+  // 14th in Zulu (unknown zone, or a member who chose Zulu).
+  test.each<[string, string | undefined, string]>([
+    ["the member's zone", INDY, "Thu 13 Aug"],
+    ["Zulu, unknown or chosen", undefined, "Fri 14 Aug"],
+  ])("an instant's day in %s", (_name, zone, expected) => {
+    const left = new Date("2026-08-14T03:12:00Z");
+    expect(dateText(left, undefined, NOW, zone)[0].text).toBe(expected);
+    expect(dateText(left.getTime(), undefined, NOW, zone)[0].text).toBe(
+      expected,
+    );
+  });
+
+  test("marks an instant's day with the instant", () => {
+    expect(
+      dateText("2026-08-14T03:12:00Z", undefined, NOW, INDY)[0].at,
+    ).toEqual(new Date("2026-08-14T03:12:00Z"));
   });
 });
 

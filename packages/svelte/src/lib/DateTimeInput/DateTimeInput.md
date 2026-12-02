@@ -8,6 +8,11 @@ description: A date and time box that takes the member's local time and gives th
 - [ ] Use it for an instant a member sets: an event's start, a session,
       a training record's time. For a date alone or a time of day alone,
       use `Input` with `type="date"` or `type="time"`.
+- [ ] It asks in the member's zone only, the one they chose in the user
+      menu, even on a page about a session logged in Zulu (a training
+      record's time); there is no prop to ask in Zulu. That is on purpose:
+      the read-out under the box gives Zulu beside it, and a member who
+      would rather type Zulu chooses Zulu in the user menu.
 - [ ] Put it in a `Field`, which gives it its label, hint and error. Used
       alone, give it an `aria-label`.
 - [ ] Give and take `value` in UTC, as an ISO string: store it as it
@@ -71,7 +76,10 @@ Local: Tue 27 Oct, 7:00 PM EDT    Zulu: Tue 27 Oct, 2300Z
   abbreviation, then Zulu, each with its own day, so an evening event
   that is the next day in Zulu says so (`Local: Tue 27 Oct, 9:00 PM EDT`,
   `Zulu: Wed 28 Oct, 0100Z`). Within the coming week, the days are
-  "Today", "Tomorrow" or the weekday, as `Time` writes them.
+  "Today", "Tomorrow" or the weekday, as `Time` writes them; but Zulu's
+  line writes its date out whenever it isn't the member's date, so the
+  two lines never both say "Today" for different days (`Local: Today,
+10:13 PM EST`, `Zulu: Wed 2 Dec, 0313Z`).
 - When the member chose Zulu, the box takes Zulu and the read-out shows
   only the Zulu line (`Zulu: Tue 27 Oct, 2300Z`): a "Local:" line would
   repeat it.

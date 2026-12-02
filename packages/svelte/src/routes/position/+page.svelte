@@ -7,6 +7,7 @@
   setPositions(() => samplePositions);
 
   const pilots = ["airport", "radioName", "frequency"] as const;
+  const picker = ["shortName", "callsign"] as const;
   const klex = { code: "KLEX", name: "Blue Grass" };
 </script>
 
@@ -52,6 +53,14 @@
           airport={klex}
         />
         <Position callsign="IND_83_CTR" show={pilots} airportAt="right" />
+      </dd>
+    </div>
+    <div>
+      <dt>Picker</dt>
+      <dd class="space-y-3">
+        <Position callsign="IND_83_CTR" show={picker} />
+        <Position callsign="LEX_E_APP" show={picker} />
+        <Position callsign="IND_GND" show={picker} />
       </dd>
     </div>
     <div>

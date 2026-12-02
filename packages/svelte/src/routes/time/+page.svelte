@@ -43,6 +43,12 @@
     <dd><Time value="1900" end="2200" show="daily" /></dd>
     <dt class="text-muted-foreground">Across midnight</dt>
     <dd><Time value="2300" end="0300" show="daily" /></dd>
+    <dt class="text-muted-foreground">A day</dt>
+    <dd><Time value="2026-09-28" show="date" /></dd>
+    <dt class="text-muted-foreground">Days</dt>
+    <dd><Time value="2026-09-28" end="2026-10-02" show="date" /></dd>
+    <dt class="text-muted-foreground">An instant's day</dt>
+    <dd><Time value={at(2)} show="date" /></dd>
     <dt class="text-muted-foreground">Starts</dt>
     <dd><Time value={at(2)} show="relative" /></dd>
     <dt class="text-muted-foreground">Online</dt>

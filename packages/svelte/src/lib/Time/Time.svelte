@@ -3,6 +3,7 @@
   import type { HTMLAttributes } from "svelte/elements";
   import {
     dailyText,
+    dateText,
     isTimeOfDay,
     isValid,
     timeText,
@@ -17,14 +18,14 @@
   // The root is a <time>, or a <span> around a range's <time>s, so only the
   // attributes both take; `Time` sets `datetime` itself.
   type Props = Omit<HTMLAttributes<HTMLElement>, "children"> & {
-    /** The instant: a `Date`, an ISO string or milliseconds since the epoch. With `show="daily"`, a Zulu time of day: `"2300"`. */
+    /** The instant: a `Date`, an ISO string or milliseconds since the epoch. With `show="daily"`, a Zulu time of day: `"2300"`; with `show="date"`, a day, `"2026-09-28"`, or an instant. */
     value: When;
-    /** A range's end, for `7:00 PM–10:00 PM EDT`. With `show="daily"`, `"0300"`. */
+    /** A range's end, for `7:00 PM–10:00 PM EDT`. With `show="daily"`, `"0300"`; with `show="date"`, `"2026-10-02"`. */
     end?: When;
-    /** `"local"` (the default), `"zulu"`, or `"both"`: local, then Zulu. Ignored by `show="daily"`. */
+    /** `"local"` (the default), `"zulu"`, or `"both"`: local, then Zulu. Ignored by `show="daily"` and `show="date"`. */
     zone?: TimeZoneShown;
-    /** `"time"` (the default), `"datetime"` (day first), `"relative"` ("in 2 h") or `"daily"` (a Zulu time of day, `2300Z`). */
-    show?: TimeShown | "daily";
+    /** `"time"` (the default), `"datetime"` (day first), `"relative"` ("in 2 h"), `"daily"` (a Zulu time of day, `2300Z`) or `"date"` (the day alone, `Mon 28 Sep`). */
+    show?: TimeShown | "daily" | "date";
   };
   let {
     value,
@@ -50,6 +51,15 @@
   // A bad instant shows nothing rather than breaking the page.
   $effect(() => {
     if (!DEV) return;
+    if (show === "date") {
+      // A day or an instant: whatever dateText can draw.
+      const isDay = (v: When) => dateText(v, undefined, new Date()).length > 0;
+      if (!isDay(value))
+        console.warn("Time: value is not a day or a date:", value);
+      else if (end !== undefined && !isDay(end))
+        console.warn("Time: end is not a day or a date:", end);
+      return;
+    }
     if (daily) {
       if (!isTimeOfDay(value))
         console.warn("Time: value is not a time of day:", value);
@@ -65,14 +75,16 @@
   const pieces = $derived(
     show === "daily"
       ? dailyText(String(value), end === undefined ? undefined : String(end))
-      : timeText({
-          start,
-          end: finish,
-          show,
-          zone: shownZone,
-          memberZone: member.zone,
-          now,
-        }),
+      : show === "date"
+        ? dateText(value, end, now(), member.zone)
+        : timeText({
+            start,
+            end: finish,
+            show,
+            zone: shownZone,
+            memberZone: member.zone,
+            now,
+          }),
   );
   const datetimeOf = (piece: Piece) =>
     piece.datetime ?? piece.at?.toISOString();

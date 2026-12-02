@@ -11,6 +11,9 @@ description: Buttons to move between the pages of a long list, the current page 
       and handle `onchange`, for example to load the page from the server.
 - [ ] Keep the URL in step when a member should be able to share or reload
       a page: set `?page=` in `onchange`.
+- [ ] Where a shorter last page would pull what's below the list up the
+      screen, keep the list at its tallest page's height, as "Keeping the
+      page still" below shows.
 - [ ] Give it a `label` when a page has two lists with pagination, so
       screen readers can tell them apart ("Session pages").
 - [ ] Don't colour it or change its sizes. `class` is for layout only, such
@@ -38,6 +41,45 @@ description: Buttons to move between the pages of a long list, the current page 
   class="mt-4 justify-center"
 />
 ```
+
+### Keeping the page still
+
+`Pagination` doesn't hold the list, so it can't size it. To stop a short
+page shrinking the panel and moving everything below it, measure the
+rows and keep the box round them at the tallest height seen so far. A
+new width rewraps the rows, so start again from the page shown:
+
+```svelte
+<script>
+  import { untrack } from "svelte";
+
+  let height = $state(0); // the rows shown, as drawn
+  let width = $state(0);
+  let tallest = $state(0); // the tallest page seen at this width
+
+  $effect(() => {
+    if (height > tallest) tallest = height;
+  });
+  $effect(() => {
+    void width; // on a new width only
+    tallest = untrack(() => height);
+  });
+</script>
+
+<!-- min-height on the outer box; the inner one is measured, so it can
+     still be found shorter. -->
+<div style:min-height={tallest ? `${tallest}px` : undefined}>
+  <div bind:clientHeight={height} bind:clientWidth={width}>
+    <!-- the rows in `shown` -->
+  </div>
+</div>
+
+<Pagination bind:page {pageCount} class="mt-4 justify-center" />
+```
+
+The space is kept under the rows, inside the panel. Nothing is kept
+before the member has seen a taller page, so the first look at a short
+last page (from a link to `?page=`) still fits it.
 
 ## Props
 

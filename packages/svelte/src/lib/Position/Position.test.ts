@@ -114,6 +114,44 @@ describe("Position", () => {
     });
   });
 
+  // A position picker: what controllers say on the left, what VATUSA files
+  // on the right.
+  describe('the picker preset, ["shortName", "callsign"]', () => {
+    const PICKER = ["shortName", "callsign"] as const;
+
+    test("puts the short name on the left and the callsign, in muted mono, on its right", async () => {
+      const { root } = await show({ callsign: "IND_83_CTR", show: PICKER });
+      expect(onScreen(root)).toBe("FLM 83 IND_83_CTR");
+      const name = part(root, "FLM 83");
+      const sign = part(root, "IND_83_CTR");
+      expect(top(sign)).toBeCloseTo(top(name), -1);
+      expect(left(sign)).toBeGreaterThan(left(name));
+      expect(getComputedStyle(sign).fontFamily).toMatch(/mono/i);
+      await expect
+        .element(partLocator(root, "IND_83_CTR"))
+        .toHaveStyle({ color: role("muted-foreground", "light") });
+    });
+
+    test("a relief login shows the callsign of the position it covers", async () => {
+      const { root } = await show({ callsign: "IND_831_CTR", show: PICKER });
+      expect(onScreen(root)).toBe("FLM 83 IND_83_CTR");
+    });
+
+    test("with no short name, shows the callsign once", async () => {
+      const { root } = await show({ callsign: "ZID_TMU", show: PICKER });
+      expect(onScreen(root)).toBe("ZID_TMU");
+    });
+
+    test("inline, the callsign after a dot", async () => {
+      const { root } = await show({
+        callsign: "IND_83_CTR",
+        show: PICKER,
+        layout: "inline",
+      });
+      expect(onScreen(root)).toBe("FLM 83 · IND_83_CTR");
+    });
+  });
+
   // Each text field alone is tested under layout inline, where a stray dot
   // would show.
   describe("show", () => {

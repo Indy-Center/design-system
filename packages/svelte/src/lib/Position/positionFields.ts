@@ -5,6 +5,7 @@ export const POSITION_FIELDS = [
   "radioName",
   "name",
   "frequency",
+  "callsign",
 ] as const;
 
 /** A part of a position that `Position` can show. */

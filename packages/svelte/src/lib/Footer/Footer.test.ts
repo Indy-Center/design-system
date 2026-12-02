@@ -59,6 +59,20 @@ describe("Footer", () => {
     ).toEqual(["Contact us", "Discord"]);
   });
 
+  test("without columns, shows the shared list: Flying, Controlling and About, on the hub", async () => {
+    const screen = await render(Footer, {});
+    expect(
+      screen
+        .getByRole("heading", { level: 2 })
+        .elements()
+        .map((h) => h.textContent?.trim()),
+    ).toEqual(["Flying", "Controlling", "About"]);
+    await expect
+      .element(screen.getByRole("link", { name: "Join Indy Center" }))
+      .toHaveAttribute("href", "https://flyindycenter.com/visit");
+    expect(screen.getByRole("link").elements()).toHaveLength(10);
+  });
+
   test("shows the logo, the FAA disclaimer and this year's copyright", async () => {
     const screen = await render(Footer, { columns });
     await expect

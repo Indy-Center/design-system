@@ -11,6 +11,9 @@
 
   // SvelteKit's own 404 message, which the title says better.
   const SVELTEKIT_NOT_FOUND = "Not Found";
+  // The messages a 401 or 403 has when the app gave none: `error(403)`'s
+  // and the status texts. The page's own words say more.
+  const NO_REASON = /^(Error: 40[13]|Unauthorized|Forbidden)$/;
   // A message that already ends a sentence.
   const ENDS_SENTENCE = /[.!?]$/;
 </script>
@@ -20,6 +23,7 @@
     mdiAlertCircleOutline,
     mdiArrowLeft,
     mdiHome,
+    mdiLockOutline,
     mdiRadar,
   } from "@mdi/js";
   import { onMount } from "svelte";
@@ -61,17 +65,29 @@
       ? message
       : undefined,
   );
+  // Not signed in (401) or not allowed (403): trying again can't help.
+  let signedOut = $derived(status === 401);
+  let forbidden = $derived(status === 403);
   let title = $derived(
-    notFound ? (missing ?? "Radar contact lost") : "Something went wrong",
+    notFound
+      ? (missing ?? "Radar contact lost")
+      : signedOut
+        ? "Sign in to see this page"
+        : forbidden
+          ? "You can't open this page"
+          : "Something went wrong",
   );
   // The error's message as a sentence: SvelteKit's ("Internal Error") has
   // no full stop.
+  const sentence = (text: string) =>
+    ENDS_SENTENCE.test(text) ? text : `${text}.`;
   let reason = $derived(
-    message
-      ? ENDS_SENTENCE.test(message)
-        ? message
-        : `${message}.`
-      : "An unexpected error occurred.",
+    message ? sentence(message) : "An unexpected error occurred.",
+  );
+  // Why a 401 or 403, when the app said: "Only training staff can see
+  // reports."
+  let why = $derived(
+    message && !NO_REASON.test(message) ? sentence(message) : undefined,
   );
 
   // "Go back" needs JavaScript and a page before this one in the tab, so
@@ -91,7 +107,14 @@
   ]}
 >
   <IconTile tone="primary" shape="circle" class="mb-6 size-20">
-    <Icon path={notFound ? mdiRadar : mdiAlertCircleOutline} size={40} />
+    <Icon
+      path={notFound
+        ? mdiRadar
+        : signedOut || forbidden
+          ? mdiLockOutline
+          : mdiAlertCircleOutline}
+      size={40}
+    />
   </IconTile>
 
   <p
@@ -105,6 +128,11 @@
     {#if notFound}
       We couldn't find the page you were looking for. It may have moved, or the
       link might be wrong.
+    {:else if signedOut}
+      {why ?? "This page is for signed-in members."} Sign in, then open it again.
+    {:else if forbidden}
+      {why ?? "Your account doesn't have access to this page."} If you think it should,
+      ask the staff.
     {:else}
       {reason} Please try again in a moment.
     {/if}

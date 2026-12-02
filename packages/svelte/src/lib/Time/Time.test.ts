@@ -191,6 +191,40 @@ describe("Time", () => {
   });
 });
 
+// A plain day: the same in every zone, never moved a day by one.
+describe('Time show="date"', () => {
+  test("is one <time> holding the day, its datetime the day", async () => {
+    const screen = await renderIn("light", Time, {
+      value: "2026-09-28",
+      show: "date",
+    });
+    const time = screen.container.querySelector("time");
+    await expect.element(time).toHaveTextContent("Mon 28 Sep");
+    await expect.element(time).toHaveAttribute("datetime", "2026-09-28");
+  });
+
+  test("shows nothing for a value that isn't a day or a date, and warns", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(await shown({ value: "2026-02-30", show: "date" })).toBe("");
+    expect(warn).toHaveBeenCalledWith(
+      "Time: value is not a day or a date:",
+      "2026-02-30",
+    );
+  });
+
+  test("takes an instant too, its <time> carrying the instant", async () => {
+    const screen = await renderIn("light", Time, {
+      value: "2026-08-14T15:00:00Z",
+      show: "date",
+    });
+    const time = screen.container.querySelector("time");
+    await expect.element(time).toHaveTextContent("Fri 14 Aug");
+    await expect
+      .element(time)
+      .toHaveAttribute("datetime", "2026-08-14T15:00:00.000Z");
+  });
+});
+
 // The daily form: a Zulu time of day, whatever the member's zone or day.
 describe('Time show="daily"', () => {
   test("is one <time> holding the time of day, in Zulu", async () => {

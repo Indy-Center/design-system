@@ -116,9 +116,10 @@ export {
 } from "./Tooltip/Tooltip.svelte";
 export { default as UserMenu } from "./UserMenu/UserMenu.svelte";
 
-// Every Indy Center app, for AppsMenu; an app's pages, for AppNav and
-// AppNavMenu.
+// Every Indy Center app, for AppsMenu; the footer every app shows, for
+// Footer; an app's pages, for AppNav and AppNavMenu.
 export { INDY_CENTER_APPS } from "./AppsMenu/apps.js";
+export { INDY_CENTER_FOOTER } from "./Footer/links.js";
 export type { NavGroup, NavItem, NavLink } from "./AppNav/nav.js";
 
 // The severity scale, for Alert and Toast; and the functions that raise a

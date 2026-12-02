@@ -43,3 +43,21 @@
     </div>
   </DescriptionList>
 </section>
+
+<!-- terms="fit": short values sit just past the longest label. -->
+<section class="mt-4 rounded-lg border border-border bg-card p-4">
+  <DescriptionList terms="fit">
+    <div>
+      <dt>Student</dt>
+      <dd>Sam Rivera</dd>
+    </div>
+    <div>
+      <dt>Filed by</dt>
+      <dd>Alex Chen</dd>
+    </div>
+    <div>
+      <dt>Lesson plan</dt>
+      <dd>S1 Ground 2</dd>
+    </div>
+  </DescriptionList>
+</section>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mdiAccountCircle, mdiCog, mdiLogout } from "@mdi/js";
+  import { mdiAccountCircle, mdiLogout } from "@mdi/js";
   import type { HTMLAttributes } from "svelte/elements";
   import ColorSchemeSetting from "../ColorSchemeSetting/ColorSchemeSetting.svelte";
   import Icon from "../Icon/Icon.svelte";
@@ -23,7 +23,7 @@
     pilotRating?: number | string;
     /** Where Sign out goes: the identity service's sign-out address, with the page to come back to. */
     signOutHref: string;
-    /** The hub, where My profile and Settings are. flyindycenter.com by default. */
+    /** The hub, where My profile is. flyindycenter.com by default. */
     hub?: string;
   };
 
@@ -117,18 +117,12 @@
       </div>
     </div>
 
-    <ul class={[section, "space-y-1"]}>
-      <li>
-        <a href="{hubHref}/profile" class={menuRow}
-          ><Icon path={mdiAccountCircle} size={20} />My profile</a
-        >
-      </li>
-      <li>
-        <a href="{hubHref}/settings" class={menuRow}
-          ><Icon path={mdiCog} size={20} />Settings</a
-        >
-      </li>
-    </ul>
+    <!-- The profile alone: the hub's settings are on it (decision 0018). -->
+    <div class={section}>
+      <a href="{hubHref}/profile" class={menuRow}
+        ><Icon path={mdiAccountCircle} size={20} />My profile</a
+      >
+    </div>
 
     <div class={section}><TimeZoneSetting /></div>
     <div class={section}><ColorSchemeSetting /></div>

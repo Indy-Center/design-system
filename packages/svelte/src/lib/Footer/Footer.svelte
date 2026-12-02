@@ -8,16 +8,17 @@
 <script lang="ts">
   import type { HTMLAttributes } from "svelte/elements";
   import Logo from "../Logo/Logo.svelte";
+  import { INDY_CENTER_FOOTER } from "./links.js";
 
   type Props = HTMLAttributes<HTMLElement> & {
-    /** The map of links, a column each, in the order they show. */
-    columns: FooterColumn[];
+    /** The map of links, a column each, in order. `INDY_CENTER_FOOTER` by default. */
+    columns?: readonly FooterColumn[];
     /** Names the map's navigation for screen readers. "Footer" by default. */
     label?: string;
   };
 
   let {
-    columns,
+    columns = INDY_CENTER_FOOTER,
     label = "Footer",
     class: className,
     ...rest

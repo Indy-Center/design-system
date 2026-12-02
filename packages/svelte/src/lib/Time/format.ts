@@ -34,6 +34,67 @@ export function dailyText(value: string, end?: string): Piece[] {
   return finish ? [start, { text: "–" }, finish] : [start];
 }
 
+/** `"2026-09-28"`, a calendar date with no time or zone. */
+const calendarDate = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * A day alone: `Mon 28 Sep`, with the year when it isn't this year in
+ * `memberZone` (UTC while unknown). Given a plain `YYYY-MM-DD` day (a
+ * card's due date), that day, the same in every zone. Given an instant (a
+ * `Date`, an ISO string or milliseconds: when a teacher left), the day it
+ * falls on for the member, in `memberZone` (UTC while unknown, or for a
+ * member who chose Zulu). A range is `Mon 28 Sep–Fri 2 Oct`. An invalid
+ * `value` gives no pieces, and an invalid `end` is left off.
+ */
+export function dateText(
+  value: Date | string | number,
+  end: Date | string | number | undefined,
+  now: Date,
+  memberZone?: string,
+): Piece[] {
+  const zone = memberZone ?? "UTC";
+  const thisYear = partsOf(now, zone, { year: "numeric" }).year;
+  const write = (at: Date, timeZone: string) => {
+    const { weekday, day, month, year } = partsOf(at, timeZone, {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+    return `${weekday} ${day} ${month}${year === thisYear ? "" : ` ${year}`}`;
+  };
+  const one = (v: Date | string | number | undefined): Piece | undefined => {
+    if (v === undefined) return undefined;
+    // Shaped as a day: a day or nothing, never an instant (2026-02-30
+    // would roll into March).
+    if (typeof v === "string" && calendarDate.test(v)) {
+      if (!isCalendarDate(v)) return undefined;
+      return { text: write(new Date(`${v}T00:00:00Z`), "UTC"), datetime: v };
+    }
+    const at = new Date(v);
+    return isValid(at) ? { text: write(at, zone), at } : undefined;
+  };
+  const start = one(value);
+  if (!start) return [];
+  const finish = one(end);
+  return finish ? [start, { text: "–" }, finish] : [start];
+}
+
+/** Whether `value` is a real calendar date written `YYYY-MM-DD`. */
+export function isCalendarDate(value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  const m = calendarDate.exec(value);
+  if (!m) return false;
+  const at = new Date(`${value}T00:00:00Z`);
+  // 2026-02-30 rolls into March: not a date.
+  return (
+    isValid(at) &&
+    at.getUTCFullYear() === Number(m[1]) &&
+    at.getUTCMonth() + 1 === Number(m[2]) &&
+    at.getUTCDate() === Number(m[3])
+  );
+}
+
 /** Whether `value` is a daily time: four digits, `0000` to `2359`. */
 export function isTimeOfDay(value: unknown): boolean {
   return typeof value === "string" && timeOfDay.test(value);
@@ -65,7 +126,9 @@ export function timeText(options: {
   // written out: Zulu's "Today" can be another day for the member.
   const clock =
     zone === "zulu"
-      ? zuluClock
+      ? memberZone
+        ? zuluBeside(memberZone)
+        : zuluClock
       : memberZone
         ? localClock(memberZone)
         : zuluDates;
@@ -143,6 +206,22 @@ const zuluDates: Clock = {
   ...zuluClock,
   day: (at, now) => dateLabel(at, now, "UTC"),
 };
+
+/**
+ * Zulu for a member who lives in `memberZone`: "Today" and the like only
+ * where Zulu's date is the member's own for that instant. Otherwise the
+ * date is written out, so 10:13 PM EST on 1 Dec doesn't read "Today" in
+ * both zones while Zulu's is 2 Dec.
+ */
+function zuluBeside(memberZone: string): Clock {
+  return {
+    ...zuluClock,
+    day: (at, now) =>
+      dayNumber(at, "UTC") === dayNumber(at, memberZone)
+        ? dayLabel(at, now, "UTC")
+        : dateLabel(at, now, "UTC"),
+  };
+}
 
 /** Whether `at` is a real instant, not an Invalid Date. */
 export function isValid(at: Date): boolean {
