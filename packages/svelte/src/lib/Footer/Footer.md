@@ -8,13 +8,13 @@ description: The page's footer, a map of links beside the logo, FAA disclaimer a
 - [ ] Put one `Footer` at the bottom of every page, in the app's root
       layout, after `<main>` and outside it, so it is the page's
       `contentinfo` landmark.
-- [ ] Pass the app's links as `columns`: a short heading over each column,
-      a few links in each. Two or three columns read best; a fourth wraps.
-- [ ] Which links every app shows waits on the privacy and accessibility
-      pages. Until then, link what the app has, such as its other apps,
-      contact and Discord. Leave out pages that don't exist yet rather than
-      linking to nothing.
-- [ ] Use each page's own name for its link.
+- [ ] Write `<Footer />`, leaving `columns` out. The list is shared, not
+      the app's: `INDY_CENTER_FOOTER`, the hub's Flying, Controlling and
+      About, the same in every app so they don't drift apart. Don't pass
+      the app's own links or add a column for them. A link every app
+      should show goes into the shared list, in a Centerline release.
+- [ ] The shared list links only pages that exist; the privacy and
+      accessibility pages join About when they do.
 - [ ] Don't change the disclaimer, the logo or the colours. The footer is
       dark in both schemes by itself. `class` is for layout only, such as a
       top margin.
@@ -24,39 +24,23 @@ description: The page's footer, a map of links beside the logo, FAA disclaimer a
 ```svelte
 <script>
   import { Footer } from "@indy-center/centerline-svelte";
-
-  const columns = [
-    {
-      heading: "Apps",
-      links: [
-        { href: "https://flyindycenter.com", label: "Community" },
-        { href: "https://training.flyindycenter.com", label: "Training" },
-      ],
-    },
-    {
-      heading: "Help",
-      links: [
-        { href: "/contact", label: "Contact us" },
-        { href: "https://discord.indy.center", label: "Discord" },
-      ],
-    },
-  ];
 </script>
 
 <main>…</main>
-<Footer {columns} />
+<Footer />
 ```
 
 ## Props
 
-| Prop      | Type                  | Notes                                                                                |
-| --------- | --------------------- | ------------------------------------------------------------------------------------ |
-| `columns` | `FooterColumn[]`      | Required. `{ heading: string; links: { href: string; label: string }[] }`, in order. |
-| `label`   | `string`              | Names the map's `<nav>` for screen readers. `"Footer"` by default.                   |
-| `class`   | `string`              | Added to the `<footer>`. Layout only.                                                |
-| others    | `<footer>` attributes | Passed to the `<footer>`: `id` and the rest.                                         |
+| Prop      | Type                  | Notes                                                                                                         |
+| --------- | --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `columns` | `FooterColumn[]`      | `INDY_CENTER_FOOTER` by default. `{ heading: string; links: { href: string; label: string }[] }`, in order. |
+| `label`   | `string`              | Names the map's `<nav>` for screen readers. `"Footer"` by default.                                            |
+| `class`   | `string`              | Added to the `<footer>`. Layout only.                                                                         |
+| others    | `<footer>` attributes | Passed to the `<footer>`: `id` and the rest.                                                                  |
 
-The types `FooterColumn` and `FooterLink` are exported beside it.
+The types `FooterColumn` and `FooterLink` are exported beside it, and so is
+`INDY_CENTER_FOOTER`, the shared list.
 
 ## Looks
 
