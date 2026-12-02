@@ -23,6 +23,12 @@ description: A text box that searches a list as you type, to pick one option fro
 - [ ] Draw each option with the `option` snippet for more than its text
       (a CID in `font-mono`). Keep it to one or two lines, and no links or
       buttons inside.
+- [ ] For a position, draw the option with `Position`'s picker preset,
+      `<Position callsign={p.callsign} show={["shortName", "callsign"]}
+class="flex-1" />`: the short name controllers say on the left, the
+      callsign VATUSA files on the right. Give `getText` the short name
+      and `getKey` the callsign. No radio name or frequency: they don't
+      help pick.
 - [ ] Give `name` to send the pick's key with a form; the text in the box
       is not sent. Text with no pick stops the form sending ("Pick an
       option from the list."), so typed text is never dropped silently; an

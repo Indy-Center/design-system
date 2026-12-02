@@ -83,6 +83,13 @@
     has("frequency") ? (givenHz ?? found?.frequency) : undefined,
   );
   const code = $derived(has("airport") ? airport?.code : undefined);
+  // The position's callsign, as VATUSA files it, on the right: not when it
+  // already stands in for a missing short name.
+  const sign = $derived(
+    has("callsign") && !shortName?.mono
+      ? (found?.callsign ?? callsign)
+      : undefined,
+  );
 
   // The radio name leads; without it the sector, then the short name.
   const lead = $derived(radio ?? sector ?? shortName);
@@ -124,6 +131,10 @@
         class="text-muted-foreground">{@render dot()}{@render text(p)}</span
       >{/each}{#if code && where === "under"}<span class="text-muted-foreground"
         >{@render dot()}{@render under()}</span
+      >{/if}{#if sign}<span class="text-muted-foreground"
+        >{#if lead || airportLeads}{@render dot()}{/if}<span class="font-mono"
+          >{sign}</span
+        ></span
       >{/if}{#if hz !== undefined}{#if lead || airportLeads}<span
           class="text-muted-foreground">{@render dot()}</span
         >{/if}<Frequency value={hz} {decimals} class="text-foreground" />{/if}
@@ -139,11 +150,15 @@
     <span class="block min-w-0 flex-1">
       <span class="flex items-baseline justify-between gap-3">
         {@render leading()}{" "}
-        {#if hz !== undefined}<Frequency
-            value={hz}
-            {decimals}
-            class="text-foreground"
-          />{/if}
+        {#if sign || hz !== undefined}<span class="flex items-baseline gap-3"
+            >{#if sign}<span class="font-mono text-sm text-muted-foreground"
+                >{sign}</span
+              >{/if}{#if sign && hz !== undefined}{" "}{/if}{#if hz !== undefined}<Frequency
+                value={hz}
+                {decimals}
+                class="text-foreground"
+              />{/if}</span
+          >{/if}
       </span>{" "}
       {#if others.length || (code && where === "under")}
         <span class="block text-sm text-muted-foreground"
