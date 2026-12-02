@@ -38,30 +38,41 @@ export function dailyText(value: string, end?: string): Piece[] {
 const calendarDate = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /**
- * A plain day, the same in every zone (a card's due date, the day a
- * request was made): `Mon 28 Sep`, with the year when it isn't this
- * year in `memberZone` (UTC while unknown). A range is `Mon 28 Sep–Fri 2
- * Oct`. An invalid `value` gives no pieces, and an invalid `end` is left
- * off.
+ * A day alone: `Mon 28 Sep`, with the year when it isn't this year in
+ * `memberZone` (UTC while unknown). Given a plain `YYYY-MM-DD` day (a
+ * card's due date), that day, the same in every zone. Given an instant (a
+ * `Date`, an ISO string or milliseconds: when a teacher left), the day it
+ * falls on for the member, in `memberZone` (UTC while unknown, or for a
+ * member who chose Zulu). A range is `Mon 28 Sep–Fri 2 Oct`. An invalid
+ * `value` gives no pieces, and an invalid `end` is left off.
  */
 export function dateText(
-  value: string,
-  end: string | undefined,
+  value: Date | string | number,
+  end: Date | string | number | undefined,
   now: Date,
   memberZone?: string,
 ): Piece[] {
-  const thisYear = partsOf(now, memberZone ?? "UTC", { year: "numeric" }).year;
-  const one = (v: string | undefined): Piece | undefined => {
-    if (v === undefined || !isCalendarDate(v)) return undefined;
-    const at = new Date(`${v}T00:00:00Z`);
-    const { weekday, day, month, year } = partsOf(at, "UTC", {
+  const zone = memberZone ?? "UTC";
+  const thisYear = partsOf(now, zone, { year: "numeric" }).year;
+  const write = (at: Date, timeZone: string) => {
+    const { weekday, day, month, year } = partsOf(at, timeZone, {
       weekday: "short",
       day: "numeric",
       month: "short",
       year: "numeric",
     });
-    const text = `${weekday} ${day} ${month}${year === thisYear ? "" : ` ${year}`}`;
-    return { text, datetime: v };
+    return `${weekday} ${day} ${month}${year === thisYear ? "" : ` ${year}`}`;
+  };
+  const one = (v: Date | string | number | undefined): Piece | undefined => {
+    if (v === undefined) return undefined;
+    // Shaped as a day: a day or nothing, never an instant (2026-02-30
+    // would roll into March).
+    if (typeof v === "string" && calendarDate.test(v)) {
+      if (!isCalendarDate(v)) return undefined;
+      return { text: write(new Date(`${v}T00:00:00Z`), "UTC"), datetime: v };
+    }
+    const at = new Date(v);
+    return isValid(at) ? { text: write(at, zone), at } : undefined;
   };
   const start = one(value);
   if (!start) return [];

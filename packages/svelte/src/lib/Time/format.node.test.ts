@@ -258,7 +258,15 @@ describe("dateText", () => {
     ],
     ["a range", "2026-09-28", "2026-10-02", ["Mon 28 Sep", "–", "Fri 2 Oct"]],
     ["not a date", "2026-02-30", undefined, []],
-    ["an instant, not a day", "2026-09-28T00:00:00Z", undefined, []],
+    // 0000Z on the 28th is 8:00 PM on the 27th in Indianapolis.
+    [
+      "an instant: the member's day",
+      "2026-09-28T00:00:00Z",
+      undefined,
+      ["Sun 27 Sep"],
+    ],
+    ["a day-shaped string that isn't a day", "2026-13-01", undefined, []],
+    ["not a date at all", "soon", undefined, []],
     ["blank", "", undefined, []],
     ["a bad end, left off", "2026-09-28", "soon", ["Mon 28 Sep"]],
   ])("%s", (_name, value, end, texts) => {
@@ -280,6 +288,25 @@ describe("dateText", () => {
     expect(
       dateText("2026-09-28", "2026-10-02", NOW).map((p) => p.datetime),
     ).toEqual(["2026-09-28", undefined, "2026-10-02"]);
+  });
+
+  // When a teacher left, 0312Z on 14 Aug: the 13th in Indianapolis, the
+  // 14th in Zulu (unknown zone, or a member who chose Zulu).
+  test.each<[string, string | undefined, string]>([
+    ["the member's zone", INDY, "Thu 13 Aug"],
+    ["Zulu, unknown or chosen", undefined, "Fri 14 Aug"],
+  ])("an instant's day in %s", (_name, zone, expected) => {
+    const left = new Date("2026-08-14T03:12:00Z");
+    expect(dateText(left, undefined, NOW, zone)[0].text).toBe(expected);
+    expect(dateText(left.getTime(), undefined, NOW, zone)[0].text).toBe(
+      expected,
+    );
+  });
+
+  test("marks an instant's day with the instant", () => {
+    expect(
+      dateText("2026-08-14T03:12:00Z", undefined, NOW, INDY)[0].at,
+    ).toEqual(new Date("2026-08-14T03:12:00Z"));
   });
 });
 

@@ -4,7 +4,6 @@
   import {
     dailyText,
     dateText,
-    isCalendarDate,
     isTimeOfDay,
     isValid,
     timeText,
@@ -19,13 +18,13 @@
   // The root is a <time>, or a <span> around a range's <time>s, so only the
   // attributes both take; `Time` sets `datetime` itself.
   type Props = Omit<HTMLAttributes<HTMLElement>, "children"> & {
-    /** The instant: a `Date`, an ISO string or milliseconds since the epoch. With `show="daily"`, a Zulu time of day: `"2300"`; with `show="date"`, a day: `"2026-09-28"`. */
+    /** The instant: a `Date`, an ISO string or milliseconds since the epoch. With `show="daily"`, a Zulu time of day: `"2300"`; with `show="date"`, a day, `"2026-09-28"`, or an instant. */
     value: When;
     /** A range's end, for `7:00 PM–10:00 PM EDT`. With `show="daily"`, `"0300"`; with `show="date"`, `"2026-10-02"`. */
     end?: When;
     /** `"local"` (the default), `"zulu"`, or `"both"`: local, then Zulu. Ignored by `show="daily"` and `show="date"`. */
     zone?: TimeZoneShown;
-    /** `"time"` (the default), `"datetime"` (day first), `"relative"` ("in 2 h"), `"daily"` (a Zulu time of day, `2300Z`) or `"date"` (a plain day, `Mon 28 Sep`). */
+    /** `"time"` (the default), `"datetime"` (day first), `"relative"` ("in 2 h"), `"daily"` (a Zulu time of day, `2300Z`) or `"date"` (the day alone, `Mon 28 Sep`). */
     show?: TimeShown | "daily" | "date";
   };
   let {
@@ -53,10 +52,12 @@
   $effect(() => {
     if (!DEV) return;
     if (show === "date") {
-      if (!isCalendarDate(value))
-        console.warn("Time: value is not a YYYY-MM-DD day:", value);
-      else if (end !== undefined && !isCalendarDate(end))
-        console.warn("Time: end is not a YYYY-MM-DD day:", end);
+      // A day or an instant: whatever dateText can draw.
+      const isDay = (v: When) => dateText(v, undefined, new Date()).length > 0;
+      if (!isDay(value))
+        console.warn("Time: value is not a day or a date:", value);
+      else if (end !== undefined && !isDay(end))
+        console.warn("Time: end is not a day or a date:", end);
       return;
     }
     if (daily) {
@@ -75,12 +76,7 @@
     show === "daily"
       ? dailyText(String(value), end === undefined ? undefined : String(end))
       : show === "date"
-        ? dateText(
-            String(value),
-            end === undefined ? undefined : String(end),
-            now(),
-            member.zone,
-          )
+        ? dateText(value, end, now(), member.zone)
         : timeText({
             start,
             end: finish,
