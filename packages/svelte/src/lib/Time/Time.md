@@ -89,6 +89,11 @@ Times, with the clock pinned at 5:00 PM EDT on Tuesday 20 October 2026:
   `formatDuration`.
 - Across a change of clocks, each end of a range names its own zone:
   `7:00 PM EDT–2:00 AM EST`. A Zulu range takes its days from Zulu.
+- `zone="zulu"` says "Today", "Tomorrow" or a weekday only where Zulu's
+  date is the member's own for that instant; otherwise it writes the
+  date out. 0313Z on 2 Dec, at 10:13 PM EST on 1 Dec, is `Wed 2 Dec,
+0313Z`, not a second "Today" beside the member's. A member who chose
+  Zulu has Zulu's days throughout.
 
 ## Server and browser
 

@@ -17,17 +17,26 @@ type Case = {
   zone?: TimeZoneShown;
   /** The member's zone; null for one not known yet (on the server). */
   member?: string | null;
+  /** Now, if not `NOW`. */
+  now?: string;
 };
 
 /** `timeText`'s pieces as one line, as `Time` draws them. */
-function text({ value, end, show = "time", zone = "local", member }: Case) {
+function text({
+  value,
+  end,
+  show = "time",
+  zone = "local",
+  member,
+  now,
+}: Case) {
   return timeText({
     start: new Date(value),
     end: end === undefined ? undefined : new Date(end),
     show,
     zone,
     memberZone: member === null ? undefined : (member ?? INDY),
-    now: () => NOW,
+    now: () => (now ? new Date(now) : NOW),
   })
     .map((piece) => piece.text)
     .join("");
@@ -115,9 +124,31 @@ describe("timeText", () => {
       "7:00 PM EDT–2:00 AM EST",
     ],
     [
-      "a range in Zulu takes its days from Zulu",
+      "a range in Zulu takes its days from Zulu, writing out a date that isn't the member's",
       { ...event, zone: "zulu" },
-      "Today, 2300Z–Tomorrow, 0200Z",
+      "Today, 2300Z–Wed 21 Oct, 0200Z",
+    ],
+    // 10:13 PM EST on 1 Dec is 0313Z on 2 Dec: both are "today" in their
+    // own zone, but not the same day.
+    [
+      "Zulu writes out its date when it isn't the member's, even if it is Zulu's today",
+      {
+        value: "2026-12-02T03:13:00Z",
+        show: "datetime",
+        zone: "zulu",
+        member: "America/New_York",
+        now: "2026-12-02T03:13:00Z",
+      },
+      "Wed 2 Dec, 0313Z",
+    ],
+    [
+      "Zulu keeps Today when its date is the member's",
+      {
+        value: "2026-10-20T17:00:00Z",
+        show: "datetime",
+        zone: "zulu",
+      },
+      "Today, 1700Z",
     ],
     [
       "a range gone by puts the day before the month",

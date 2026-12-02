@@ -65,7 +65,9 @@ export function timeText(options: {
   // written out: Zulu's "Today" can be another day for the member.
   const clock =
     zone === "zulu"
-      ? zuluClock
+      ? memberZone
+        ? zuluBeside(memberZone)
+        : zuluClock
       : memberZone
         ? localClock(memberZone)
         : zuluDates;
@@ -143,6 +145,22 @@ const zuluDates: Clock = {
   ...zuluClock,
   day: (at, now) => dateLabel(at, now, "UTC"),
 };
+
+/**
+ * Zulu for a member who lives in `memberZone`: "Today" and the like only
+ * where Zulu's date is the member's own for that instant. Otherwise the
+ * date is written out, so 10:13 PM EST on 1 Dec doesn't read "Today" in
+ * both zones while Zulu's is 2 Dec.
+ */
+function zuluBeside(memberZone: string): Clock {
+  return {
+    ...zuluClock,
+    day: (at, now) =>
+      dayNumber(at, "UTC") === dayNumber(at, memberZone)
+        ? dayLabel(at, now, "UTC")
+        : dateLabel(at, now, "UTC"),
+  };
+}
 
 /** Whether `at` is a real instant, not an Invalid Date. */
 export function isValid(at: Date): boolean {
