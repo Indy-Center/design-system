@@ -66,6 +66,48 @@ describe("ErrorPage", () => {
     },
   );
 
+  // Trying again can't help someone who isn't signed in or allowed. An
+  // app's own reason replaces the general one; SvelteKit's stand-ins
+  // ("Error: 403", the status text) don't.
+  test.each([
+    [
+      401,
+      "Error: 401",
+      "Sign in to see this page",
+      "This page is for signed-in members. Sign in, then open it again.",
+    ],
+    [
+      401,
+      "Your session ended",
+      "Sign in to see this page",
+      "Your session ended. Sign in, then open it again.",
+    ],
+    [
+      403,
+      "Forbidden",
+      "You can't open this page",
+      "Your account doesn't have access to this page. If you think it should, ask the staff.",
+    ],
+    [
+      403,
+      "Only training staff can see reports.",
+      "You can't open this page",
+      "Only training staff can see reports. If you think it should, ask the staff.",
+    ],
+  ])(
+    "titles a %i (%s) by what the member can do, with no try again",
+    async (status, message, title, text) => {
+      const screen = await renderIn("light", ErrorPage, { status, message });
+      await expect
+        .element(screen.getByRole("heading", { level: 1 }))
+        .toHaveTextContent(title);
+      await expect
+        .element(screen.getByText(/staff|Sign in, then/))
+        .toHaveTextContent(text);
+      expect(screen.container.textContent).not.toContain("try again");
+    },
+  );
+
   test("says an unexpected error occurred when there is no message", async () => {
     const screen = await renderIn("light", ErrorPage, { status: 500 });
     await expect

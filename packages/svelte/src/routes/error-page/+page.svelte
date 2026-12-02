@@ -25,3 +25,15 @@
     <ErrorPage status={500} message="Internal Error" />
   </Schemes>
 </div>
+
+<div class="mt-4">
+  <Schemes>
+    <ErrorPage status={403} message="Only training staff can see reports" />
+  </Schemes>
+</div>
+
+<div class="mt-4">
+  <Schemes>
+    <ErrorPage status={401} message="Error: 401" />
+  </Schemes>
+</div>
