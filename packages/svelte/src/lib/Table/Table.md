@@ -21,6 +21,10 @@ description: A data table with a caption, header cells that say what they head, 
       as a second `<tr data-continues>` straight after the first, with
       one `<td colspan="…">` across. No line is drawn between the two, and
       each is still a row to a screen reader. Don't use `rowspan` for it.
+- [ ] `rowspan` in `<thead>` is fine: with two header rows (a
+      `"colgroup"` `Th` over its columns in the first), a column with no
+      group heads both rows with `<Th scope="col" rowspan={2}>`. `Th`
+      passes it through and draws it right.
 - [ ] For a row that goes somewhere, put a `Link` in the cell that names it
       (usually the first). Never put `onclick` on a `<tr>`: a keyboard
       can't reach it and a screen reader doesn't announce it.
