@@ -32,12 +32,12 @@ description: The page's footer, a map of links beside the logo, FAA disclaimer a
 
 ## Props
 
-| Prop      | Type                  | Notes                                                                                                         |
-| --------- | --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Prop      | Type                  | Notes                                                                                                       |
+| --------- | --------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `columns` | `FooterColumn[]`      | `INDY_CENTER_FOOTER` by default. `{ heading: string; links: { href: string; label: string }[] }`, in order. |
-| `label`   | `string`              | Names the map's `<nav>` for screen readers. `"Footer"` by default.                                            |
-| `class`   | `string`              | Added to the `<footer>`. Layout only.                                                                         |
-| others    | `<footer>` attributes | Passed to the `<footer>`: `id` and the rest.                                                                  |
+| `label`   | `string`              | Names the map's `<nav>` for screen readers. `"Footer"` by default.                                          |
+| `class`   | `string`              | Added to the `<footer>`. Layout only.                                                                       |
+| others    | `<footer>` attributes | Passed to the `<footer>`: `id` and the rest.                                                                |
 
 The types `FooterColumn` and `FooterLink` are exported beside it, and so is
 `INDY_CENTER_FOOTER`, the shared list.

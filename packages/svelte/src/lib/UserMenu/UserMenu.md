@@ -49,16 +49,16 @@ description: The header's round initials button and the menu it opens, with who 
 
 ## Props
 
-| Prop          | Type               | Notes                                                                                                                    |
-| ------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `name`        | `string`           | Required. The member's name as the app shows it. Its initials are on the button.                                         |
-| `cid`         | `number \| string` | Required. Their VATSIM CID.                                                                                              |
-| `rating`      | `number \| string` | Their controller rating, any spelling `Rating` takes (`5`, `"C1"`). None shows if left out.                              |
-| `pilotRating` | `number \| string` | Their pilot rating, any spelling `Rating` takes with `kind="pilot"`. None shows for `0` or left out.                     |
-| `signOutHref` | `string`           | Required. Where Sign out goes.                                                                                           |
-| `hub`         | `string`           | The hub's address, where My profile (`/profile`) is. `https://flyindycenter.com` by default.                             |
-| `class`       | `string`           | Added to its root `<div>`. Layout only.                                                                                  |
-| others        | `<div>` attributes | Passed to its root `<div>`: `id` and the rest.                                                                           |
+| Prop          | Type               | Notes                                                                                                |
+| ------------- | ------------------ | ---------------------------------------------------------------------------------------------------- |
+| `name`        | `string`           | Required. The member's name as the app shows it. Its initials are on the button.                     |
+| `cid`         | `number \| string` | Required. Their VATSIM CID.                                                                          |
+| `rating`      | `number \| string` | Their controller rating, any spelling `Rating` takes (`5`, `"C1"`). None shows if left out.          |
+| `pilotRating` | `number \| string` | Their pilot rating, any spelling `Rating` takes with `kind="pilot"`. None shows for `0` or left out. |
+| `signOutHref` | `string`           | Required. Where Sign out goes.                                                                       |
+| `hub`         | `string`           | The hub's address, where My profile (`/profile`) is. `https://flyindycenter.com` by default.         |
+| `class`       | `string`           | Added to its root `<div>`. Layout only.                                                              |
+| others        | `<div>` attributes | Passed to its root `<div>`: `id` and the rest.                                                       |
 
 ## What it shows
 
