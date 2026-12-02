@@ -5,8 +5,9 @@ description: The member's colour-scheme choice, light, dark or their device's se
 
 ## Checklist
 
-- [ ] Put it in the user menu and on the app's Settings page: the same
-      control in both.
+- [ ] Put it in the user menu and on the hub's profile, where the
+      member's settings are: the same control in both. An app doesn't
+      give it a settings page of its own.
 - [ ] Call `setColorScheme({ fallback })` once in the root layout, with
       the hook's `fallback`, and `domain` if it isn't
       `flyindycenter.com`. Under `fallback: 'dark'` (phase 1, and the

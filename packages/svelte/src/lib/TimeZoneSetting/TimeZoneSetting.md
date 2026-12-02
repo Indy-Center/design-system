@@ -5,8 +5,9 @@ description: The member's time-zone choice, Zulu, their device's zone or another
 
 ## Checklist
 
-- [ ] Put it in the user menu and on the app's Settings page: the same
-      control in both.
+- [ ] Put it in the user menu and on the hub's profile, where the
+      member's settings are: the same control in both. An app doesn't
+      give it a settings page of its own.
 - [ ] Wire the root layout first (`readTimeZone` and `setTimeZone`, see
       the time zone's page), so the server draws the choice and a
       signed-in member's goes to their profile.

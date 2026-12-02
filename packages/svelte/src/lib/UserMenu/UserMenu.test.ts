@@ -67,7 +67,7 @@ describe("UserMenu", () => {
     expect(panel(screen).textContent).not.toMatch(/rating|NEW/);
   });
 
-  test("links My profile and Settings on the hub, and Sign out where the app says", async () => {
+  test("links My profile alone on the hub, and Sign out where the app says", async () => {
     const screen = await renderIn("light", UserMenu, props());
     await button(screen).click();
     const links = screen.getByRole("link");
@@ -75,7 +75,6 @@ describe("UserMenu", () => {
       links.elements().map((a) => [a.textContent, a.getAttribute("href")]),
     ).toEqual([
       ["My profile", "https://flyindycenter.com/profile"],
-      ["Settings", "https://flyindycenter.com/settings"],
       ["Sign out", "https://auth.flyindycenter.com/logout"],
     ]);
   });
@@ -206,7 +205,6 @@ describe("UserMenu", () => {
     await expect
       .element(screen.getByRole("link", { name: "My profile" }))
       .toHaveFocus();
-    await userEvent.tab();
     await userEvent.tab();
     await expect
       .element(screen.getByRole("button", { name: "Zulu" }))

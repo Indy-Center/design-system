@@ -1,6 +1,6 @@
 ---
 title: UserMenu
-description: The header's round initials button and the menu it opens, with who is signed in, their profile and settings on the hub, the time zone and colour scheme, and Sign out.
+description: The header's round initials button and the menu it opens, with who is signed in, their profile on the hub, the time zone and colour scheme, and Sign out.
 ---
 
 ## Checklist
@@ -56,7 +56,7 @@ description: The header's round initials button and the menu it opens, with who 
 | `rating`      | `number \| string` | Their controller rating, any spelling `Rating` takes (`5`, `"C1"`). None shows if left out.                              |
 | `pilotRating` | `number \| string` | Their pilot rating, any spelling `Rating` takes with `kind="pilot"`. None shows for `0` or left out.                     |
 | `signOutHref` | `string`           | Required. Where Sign out goes.                                                                                           |
-| `hub`         | `string`           | The hub's address, where My profile (`/profile`) and Settings (`/settings`) are. `https://flyindycenter.com` by default. |
+| `hub`         | `string`           | The hub's address, where My profile (`/profile`) is. `https://flyindycenter.com` by default.                             |
 | `class`       | `string`           | Added to its root `<div>`. Layout only.                                                                                  |
 | others        | `<div>` attributes | Passed to its root `<div>`: `id` and the rest.                                                                           |
 
@@ -71,7 +71,9 @@ The menu, top to bottom:
 - The initials again, the name, "CID 1234567", and the ratings as
   `Rating` chips: the controller rating, then the pilot rating. VATSIM's
   pilot rating `0` (no rating yet) isn't shown, as the hub does today.
-- **My profile** and **Settings**, links to the hub's pages.
+- **My profile**, a link to the hub's profile. The member's settings
+  (name, initials, linked accounts) are edited there; the hub's old
+  `/settings` redirects to it, so the menu doesn't link it.
 - The time zone, `TimeZoneSetting`.
 - The colour scheme, `ColorSchemeSetting`. A choice is saved and applied
   at once, and the menu stays open.
@@ -91,7 +93,7 @@ scrolls when taller than the screen.
   the button's right edge, its sections split by `border` lines.
 - The name in `foreground`, semibold; the CID in `muted-foreground`, the
   number in mono.
-- My profile and Settings in `foreground-soft`, turning `foreground` on
+- My profile in `foreground-soft`, turning `foreground` on
   the soft fill on hover. Sign out in `destructive`, on `destructive` at
   10% on hover. None is underlined.
 - A `ring` outline on whatever is reached by keyboard. The button and
