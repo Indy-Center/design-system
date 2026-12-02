@@ -125,6 +125,7 @@ describe("the packed package", () => {
       "Header",
       "Heading",
       "INDY_CENTER_APPS",
+      "INDY_CENTER_FOOTER",
       "Icon",
       "Input",
       "Link",
