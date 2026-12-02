@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   dailyText,
+  dateText,
   timeText,
   type TimeShown,
   type TimeZoneShown,
@@ -242,6 +243,43 @@ describe("timeText", () => {
         end: new Date("later"),
       }).map((p) => p.text),
     ).toEqual(["7:00 PM EDT"]);
+  });
+});
+
+describe("dateText", () => {
+  // NOW is Tue 20 Oct 2026, 5:00 PM in Indianapolis.
+  test.each<[string, string, string | undefined, string[]]>([
+    ["a day this year, no year", "2026-09-28", undefined, ["Mon 28 Sep"]],
+    [
+      "a day another year, with it",
+      "2027-03-04",
+      undefined,
+      ["Thu 4 Mar 2027"],
+    ],
+    ["a range", "2026-09-28", "2026-10-02", ["Mon 28 Sep", "–", "Fri 2 Oct"]],
+    ["not a date", "2026-02-30", undefined, []],
+    ["an instant, not a day", "2026-09-28T00:00:00Z", undefined, []],
+    ["blank", "", undefined, []],
+    ["a bad end, left off", "2026-09-28", "soon", ["Mon 28 Sep"]],
+  ])("%s", (_name, value, end, texts) => {
+    expect(dateText(value, end, NOW, INDY).map((p) => p.text)).toEqual(texts);
+  });
+
+  // A day is the same in every zone: no shift to the day before in the
+  // Americas, nor the day after east of UTC.
+  test.each(["America/Los_Angeles", "Pacific/Auckland", undefined])(
+    "the day itself in %s",
+    (zone) => {
+      expect(dateText("2026-09-28", undefined, NOW, zone)[0].text).toBe(
+        "Mon 28 Sep",
+      );
+    },
+  );
+
+  test("gives each day its datetime as the day", () => {
+    expect(
+      dateText("2026-09-28", "2026-10-02", NOW).map((p) => p.datetime),
+    ).toEqual(["2026-09-28", undefined, "2026-10-02"]);
   });
 });
 

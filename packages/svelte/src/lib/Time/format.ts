@@ -34,6 +34,56 @@ export function dailyText(value: string, end?: string): Piece[] {
   return finish ? [start, { text: "–" }, finish] : [start];
 }
 
+/** `"2026-09-28"`, a calendar date with no time or zone. */
+const calendarDate = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * A plain day, the same in every zone (a card's due date, the day a
+ * request was made): `Mon 28 Sep`, with the year when it isn't this
+ * year in `memberZone` (UTC while unknown). A range is `Mon 28 Sep–Fri 2
+ * Oct`. An invalid `value` gives no pieces, and an invalid `end` is left
+ * off.
+ */
+export function dateText(
+  value: string,
+  end: string | undefined,
+  now: Date,
+  memberZone?: string,
+): Piece[] {
+  const thisYear = partsOf(now, memberZone ?? "UTC", { year: "numeric" }).year;
+  const one = (v: string | undefined): Piece | undefined => {
+    if (v === undefined || !isCalendarDate(v)) return undefined;
+    const at = new Date(`${v}T00:00:00Z`);
+    const { weekday, day, month, year } = partsOf(at, "UTC", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+    const text = `${weekday} ${day} ${month}${year === thisYear ? "" : ` ${year}`}`;
+    return { text, datetime: v };
+  };
+  const start = one(value);
+  if (!start) return [];
+  const finish = one(end);
+  return finish ? [start, { text: "–" }, finish] : [start];
+}
+
+/** Whether `value` is a real calendar date written `YYYY-MM-DD`. */
+export function isCalendarDate(value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  const m = calendarDate.exec(value);
+  if (!m) return false;
+  const at = new Date(`${value}T00:00:00Z`);
+  // 2026-02-30 rolls into March: not a date.
+  return (
+    isValid(at) &&
+    at.getUTCFullYear() === Number(m[1]) &&
+    at.getUTCMonth() + 1 === Number(m[2]) &&
+    at.getUTCDate() === Number(m[3])
+  );
+}
+
 /** Whether `value` is a daily time: four digits, `0000` to `2359`. */
 export function isTimeOfDay(value: unknown): boolean {
   return typeof value === "string" && timeOfDay.test(value);
