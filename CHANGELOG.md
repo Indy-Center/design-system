@@ -31,7 +31,8 @@ themselves: move both ranges to `^0.4.0`.
 - `INDY_CENTER_FOOTER`, the footer every app shares. `Footer`'s `columns`
   is optional and defaults to it: write `<Footer />` and drop the app's
   own links.
-- `Time` `show="date"`: a plain `YYYY-MM-DD` day, the same in every zone.
+- `Time` `show="date"`: the day alone. A plain `YYYY-MM-DD` day is the
+  same in every zone; an instant shows the member's day.
 - `DescriptionList` `terms="fit"`: a term column as wide as its longest
   term.
 - `Position` `show` takes `"callsign"`; `["shortName", "callsign"]` is the
@@ -51,7 +52,7 @@ themselves: move both ranges to `^0.4.0`.
   asks in the member's zone only; `Pagination` how to keep a short page
   from moving the page; `Combobox` how to draw a position;
   `ColorSchemeSetting` and `TimeZoneSetting` that they go on the hub's
-  profile.
+  profile; `Table` that `rowspan` in `<thead>` is fine.
 
 ### Tokens
 
